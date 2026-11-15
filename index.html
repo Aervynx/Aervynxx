@@ -328,6 +328,36 @@
 <section class="metrics" aria-label="Ecosystem overview"><div class="wrap" id="metrics"></div></section>
 
 <!-- ================================================
+     SECTION 04.5: MVP DEMO (GLASSMORPHIC)
+================================================= -->
+<section class="wrap sec deck-sec rv" id="mvp" style="margin-bottom: -40px;">
+ <div class="deck-box" id="mvp-box" style="position: relative; overflow: hidden;">
+  <div class="deck-box__bg" style="opacity: 0.4;"></div>
+
+  <!-- MVP JS Animation Canvas (Expanded & Moved to Background) -->
+  <div class="mvp-canvas-wrap" aria-hidden="true">
+   <canvas id="mvp-canvas"></canvas>
+  </div>
+
+  <!-- Left Side: MVP Demo Info -->
+  <div class="deck-txt" style="position: relative; z-index: 2;">
+   <div class="deck-tag">
+    <i class="node-led" style="margin-right: 6px; background: #EC5800; box-shadow: 0 0 10px #EC5800;"></i>
+    <span data-i18n-en="INTERACTIVE PROTOTYPE" data-i18n-fa="نمونه اولیه تعاملی">INTERACTIVE PROTOTYPE</span>
+   </div>
+   <h3 data-i18n-html-en="Aervynx <em>MVP Demo</em>" data-i18n-html-fa="نسخه دموی <em>Aervynx</em>">Aervynx <em>MVP Demo</em></h3>
+   <p data-i18n-en="Connect your Web3 wallet and experience the core functionality of the Aervynx ecosystem. Interact with tokenized real-world assets, test smart contract executions, and simulate on-chain settlement directly in your browser." data-i18n-fa="کیف‌پول Web3 خود را متصل کنید و عملکردهای کلیدی اکوسیستم Aervynx را تجربه کنید. با دارایی‌های توکنایزشده تعامل داشته باشید، قراردادهای هوشمند را تست کنید و تسویه روی زنجیره را مستقیماً در مرورگر خود شبیه‌سازی کنید.">Connect your Web3 wallet and experience the core functionality of the Aervynx ecosystem. Interact with tokenized real-world assets, test smart contract executions, and simulate on-chain settlement directly in your browser.</p>
+  </div>
+
+  <!-- Right Side: Glowing Button -->
+  <div class="deck-action mvp-action" style="position: relative; z-index: 2;">
+   <a href="mvp-demo.html" class="btn btn--deck mvp-btn" aria-label="Enter MVP Simulation">
+    <span data-i18n-en="Enter Interactive MVP" data-i18n-fa="ورود به نسخه شبیه‌ساز">Enter Interactive MVP</span>
+   </a>
+  </div>
+ </div>
+</section>
+<!-- ================================================
      SECTION 05: ECOSYSTEM + LAYERED DIAGRAM
      EDIT: copy below; layers → CONFIG.layers; features → CONFIG.features.
      Optional backdrop image: AERVNYX_ASSETS.ecosystemGlobe.
@@ -666,9 +696,9 @@
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
 
-  // High-Standard Institutional Web3 Persian Copy (Matching exact index order of CONFIG in js/main.js)
+  // High-Standard Institutional Web3 Persian Copy
   const FA_DATA = {
-    nav: ["خانه", "محصولات", "فناوری", "نقشه راه", "تیم", "وایت‌پیپر", "درباره ما", "پیچ‌دک"],
+    nav: ["خانه", "محصولات", "فناوری", "نقشه راه", "تیم", "وایت‌پیپر", "نسخه دمو", "درباره ما", "پیچ‌دک"],
     products: [
       { label: "لجستیک هوایی", title: "پهپادهای توکنایزشده", text: "مشارکت ساختاریافته و حقوقی در اقتصاد ناوگان پهپادهای ترابری، مطابق با شرایط و ضوابط عرضه." },
       { label: "دارایی‌های حمل‌ونقل", title: "خودروهای توکنایزشده", text: "مدل‌های توکنایز دارایی برای نمایندگی حقوق یا منافع قراردادی در نهادهای اختصاصی خودرو (SPV)." },

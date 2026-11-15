@@ -46,7 +46,7 @@ const CONFIG = {
   ],
   // NAVIGATION: [label, target]
  
-  nav: [["Home", "#home"], ["Products", "#products"], ["Technology", "#technology"], ["Roadmap", "#roadmap"], ["Team", "#team"], ["Whitepaper", "whitepaper.html"], ["About", "#about"], ["Pitch Deck", "#pitchdeck"]],
+  nav: [["Home", "#home"], ["Products", "#products"], ["Technology", "#technology"], ["Roadmap", "#roadmap"], ["Team", "#team"], ["Whitepaper", "whitepaper.html"],["MVP Demo", "#mvp"], ["About", "#about"], ["Pitch Deck", "#pitchdeck"]],
   roadmap: [
     { icon: "flag", title: "Genesis & Architecture", time: "Phase 1 - 3 Months", text: "Initial ecosystem setup, conceptual design, and core infrastructure development." },
     { icon: "rocket", title: "Testnet Launch", time: "Phase 2 - 6 Months", text: "Beta release of ZeroVault, smart contract deployment, and initial security audits." },
@@ -280,7 +280,17 @@ tech: [
 const SITE_LANG = document.documentElement.lang === "fa" ? "fa" : "en";
 
 const CONFIG_FA = {
-  nav: [["خانه", "#home"], ["محصولات", "#products"], ["فناوری", "#technology"], ["نقشه راه", "#roadmap"], ["تیم", "#team"], ["وایت‌پیپر", "whitepaper.html"], ["درباره ما", "#about"], ["پیچ دک", "#pitchdeck"]],
+  nav: [
+    ["خانه", "#home"], 
+    ["محصولات", "#products"], 
+    ["فناوری", "#technology"], 
+    ["نقشه راه", "#roadmap"], 
+    ["تیم", "#team"], 
+    ["وایت‌پیپر", "whitepaper.html"], 
+    ["نسخه دمو", "#mvp"], 
+    ["درباره ما", "#about"], 
+    ["پیچ‌دک", "#pitchdeck"]
+  ],
 
   roadmap: [
     { time: "فاز ۱ - ۳ ماه", title: "پیدایش و معماری", text: "راه‌اندازی اولیه اکوسیستم، طراحی مفهومی و توسعه زیرساخت اصلی." },
@@ -1165,3 +1175,111 @@ function cardTokenDisintegrate() {
   skyline(); loadAssets(); nav(); reveals(); cardParallax(); drone(); roadmapScroll(); headerActions(); cardTokenDisintegrate();
 })();
 
+// --- MVP DEMO CANVAS ANIMATION (CRESCENT SWEEP GRAPH) ---
+  function initMvpAnimation() {
+    const canvas = document.getElementById("mvp-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    let w, h, isRtl;
+    
+    function resize() {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      isRtl = document.documentElement.dir === "rtl";
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // تولید شبکه نودها با توزیع حلالی (Crescent) گسترده
+    const nodes = Array.from({ length: 65 }, (_, i) => {
+      // شعاع پرتاب به سمت چپ/راست متناسب با عرض صفحه
+      let r = i === 0 ? 0 : 35 + Math.random() * (w * 0.7); 
+      let angleSpread = (Math.random() - 0.5) * 2.6; // زاویه پخش‌شدگی هلالی
+      
+      return {
+        r: r,
+        angleOffset: angleSpread,
+        phaseX: Math.random() * Math.PI * 2,
+        phaseY: Math.random() * Math.PI * 2,
+        speedX: 0.01 + Math.random() * 0.015,
+        speedY: 0.01 + Math.random() * 0.015,
+        size: i === 0 ? 10 : (1 + Math.random() * 2.2)
+      };
+    });
+
+    let time = 0;
+
+    function animate() {
+      time += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      
+      // نود مرکزی (نقطه شروع پرتاب) دقیقا پشت دکمه قرار می‌گیرد
+      const cx = isRtl ? w * 0.22 : w * 0.78; 
+      const cy = h * 0.5;
+      
+      // جهت پرتاب نودها: در حالت فارسی به سمت راست و در انگلیسی به سمت چپ
+      const angleBase = isRtl ? 0 : Math.PI; 
+
+      // محاسبه موقعیت لحظه‌ای نودها با نوسان نرم
+      nodes.forEach(n => {
+        n.phaseX += n.speedX;
+        n.phaseY += n.speedY;
+        
+        const currentAngle = angleBase + n.angleOffset + Math.sin(time * 0.6 + n.phaseX) * 0.08;
+        // فشردگی Y برای ایجاد حالت بیضی و حلال کشیده
+        const currentR = n.r + Math.cos(time * 0.5 + n.phaseY) * 15;
+
+        n.drawX = cx + Math.cos(currentAngle) * currentR;
+        n.drawY = cy + Math.sin(currentAngle) * currentR * 0.65; 
+      });
+
+      // رسم خطوط اتصال (Edges) 
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].drawX - nodes[j].drawX;
+          const dy = nodes[i].drawY - nodes[j].drawY;
+          const dist = Math.hypot(dx, dy);
+          
+          if (dist < 90) {
+            const alpha = Math.pow(1 - (dist / 90), 2); // محو شدن نرم در فواصل دور
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].drawX, nodes[i].drawY);
+            ctx.lineTo(nodes[j].drawX, nodes[j].drawY);
+            ctx.strokeStyle = `rgba(236, 88, 0, ${alpha * 0.45})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // رسم خود نودها (Vertices)
+      nodes.forEach((n, i) => {
+        ctx.beginPath();
+        ctx.arc(n.drawX, n.drawY, n.size, 0, Math.PI * 2);
+        if (i === 0) {
+          // هسته مرکزی تپنده
+          const pulse = 1 + Math.sin(time * 3) * 0.15;
+          ctx.shadowBlur = 24 * pulse;
+          ctx.shadowColor = "#EC5800";
+          ctx.fillStyle = "#FF7A24";
+        } else {
+          // نودهای فرعی
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = "#EC5800";
+          ctx.fillStyle = "#EC5800";
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0; 
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+  
+  // فراخوانی تابع بعد از لود شدن کامل دام
+  document.addEventListener("DOMContentLoaded", initMvpAnimation);
