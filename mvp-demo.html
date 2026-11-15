@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#010B13" name="theme-color"/>
+<title>Aervynx MVP Demo — Interactive On-Chain Sandbox & Smart Contract Simulator</title>
+<meta content="Connect your Web3 wallet and test Aervynx smart contracts live: Flight Ticket NFTs, Tokenized Drones, Tokenized Vehicles, and DeliveryEscrow." name="description"/>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="js/wallet.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script defer="" src="js/wallet.js"></script>
+
+<style id="mvp-styles">
+/* =====================================================================
+   AERVYNX MVP SANDBOX (MVP-DEMO.HTML) — FULL STYLESHEET
+   Core Brand Palette:
+     Obsidian Base: #010B13 | Panel Elevation: #06101A / #091622
+     Molten Orange: #EC5800 / #FF7A24 | Cyber Blue: #0096FF
+     Status Green:  #27D17F | Tactical Teal: #3CC8BD
+===================================================================== */
+:root {
+  --mvp-bg: #010B13;
+  --mvp-bg2: #040D17;
+  --mvp-panel: #06101A;
+  --mvp-panel2: #0A1826;
+  --mvp-orange: #EC5800;
+  --mvp-orange2: #FF7A24;
+  --mvp-blue: #0096FF;
+  --mvp-green: #27D17F;
+  --mvp-teal: #3CC8BD;
+  --mvp-red: #FF2E3B;
+  --mvp-white: #F5F7FA;
+  --mvp-muted: #9AA9B8;
+  --mvp-line: rgba(255, 255, 255, 0.10);
+  --mvp-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mvp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  background: var(--mvp-bg);
+}
+body {
+  margin: 0;
+  background: var(--mvp-bg);
+  color: var(--mvp-white);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .lead,
+html[dir="rtl"] p {
+  letter-spacing: 0 !important;
+}
+html[dir="rtl"] .btn .i {
+  transform: scaleX(-1);
+}
+button, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+::selection {
+  background: rgba(236, 88, 0, 0.35);
+  color: #fff;
+}
+
+/* =====================================================================
+   CORE TYPOGRAPHY, CONTAINERS & BUTTONS
+===================================================================== */
+.mvp-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mvp-page .wrap {
+  width: min(1260px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.mvp-page .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mvp-orange);
+  font: 700 11px var(--mvp-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.mvp-page .eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+}
+.mvp-page h1,
+.mvp-page h2,
+.mvp-page h3,
+.mvp-page h4,
+.mvp-page p {
+  margin-top: 0;
+}
+.mvp-page h1 {
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  max-width: 18ch;
+  margin: 18px 0;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.mvp-page h1 em,
+.mvp-page h2 em {
+  font-style: normal;
+  color: var(--mvp-orange);
+  text-shadow: 0 0 36px rgba(236, 88, 0, 0.28);
+}
+.mvp-page h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 14px 0;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.mvp-page .lead {
+  max-width: 66ch;
+  color: #A8B5C2;
+  line-height: 1.78;
+  font-size: 16px;
+}
+.mvp-page .mono {
+  font-family: var(--mvp-mono);
+}
+
+/* Buttons */
+.mvp-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 99px;
+  border: 1px solid rgba(236, 88, 0, 0.58);
+  background: linear-gradient(135deg, #F26812 0%, #B83E00 100%);
+  color: #FFFFFF !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 10px 28px rgba(236, 88, 0, 0.24);
+  transition: transform 0.25s var(--mvp-ease), box-shadow 0.25s var(--mvp-ease), border-color 0.25s;
+}
+.mvp-page .btn span {
+  color: #FFFFFF !important;
+}
+.mvp-page .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(236, 88, 0, 0.42);
+}
+.mvp-page .btn--ghost {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  color: #E8EDF2 !important;
+}
+.mvp-page .btn--ghost:hover {
+  border-color: var(--mvp-orange);
+  background: rgba(236, 88, 0, 0.10);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(236, 88, 0, 0.16);
+}
+
+/* Status & Telemetry Pills */
+.mvp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font: 700 10px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(236, 88, 0, 0.12);
+  border: 1px solid rgba(236, 88, 0, 0.38);
+  color: #FF944D;
+}
+.mvp-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mvp-orange);
+  box-shadow: 0 0 8px var(--mvp-orange);
+}
+.mvp-pill--live {
+  background: rgba(60, 200, 189, 0.12);
+  border-color: rgba(60, 200, 189, 0.38);
+  color: var(--mvp-teal);
+}
+.mvp-pill--live i {
+  background: var(--mvp-teal);
+  box-shadow: 0 0 8px var(--mvp-teal);
+  animation: mvpBlink 1.5s infinite;
+}
+.mvp-pill--green {
+  background: rgba(39, 209, 127, 0.11);
+  border-color: rgba(39, 209, 127, 0.38);
+  color: var(--mvp-green);
+}
+.mvp-pill--green i {
+  background: var(--mvp-green);
+  box-shadow: 0 0 8px var(--mvp-green);
+}
+.dot-green {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mvp-green);
+  box-shadow: 0 0 10px var(--mvp-green);
+}
+
+/* =====================================================================
+   SECTION 01: HERO — ON-CHAIN EXECUTION SANDBOX
+===================================================================== */
+.mvp-hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h, 80px) + 34px) 0 58px;
+  border-bottom: 1px solid rgba(236, 88, 0, 0.24);
+  background:
+    radial-gradient(55% 58% at 76% 44%, rgba(236, 88, 0, 0.15), transparent 70%),
+    radial-gradient(42% 48% at 18% 82%, rgba(0, 150, 255, 0.10), transparent 68%),
+    radial-gradient(30% 35% at 84% 16%, rgba(60, 200, 189, 0.07), transparent 65%),
+    var(--mvp-bg);
+}
+.mvp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 65% 50%, #000 28%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at 65% 50%, #000 28%, transparent 82%);
+}
+
+.mvp-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 36px;
+  align-items: center;
+}
+.mvp-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.mvp-hero-mantra {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  background: rgba(236, 88, 0, 0.10);
+  border-left: 3px solid var(--mvp-orange);
+  font: 700 12px var(--mvp-mono);
+  letter-spacing: 0.04em;
+  color: #F0F5FA;
+}
+html[dir="rtl"] .mvp-hero-mantra {
+  border-left: 0;
+  border-right: 3px solid var(--mvp-orange);
+}
+.mvp-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.mvp-hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mvp-line);
+}
+.mvp-hero-meta > div {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mvp-hero-meta small {
+  display: block;
+  font: 600 9.5px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  color: var(--mvp-muted);
+}
+.mvp-hero-meta strong {
+  display: block;
+  font: 700 13px var(--mvp-mono);
+  color: #fff;
+  margin-top: 5px;
+}
+
+/* Right Column: Interactive Contract Execution Stage */
+.mvp-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  border-radius: 24px;
+  border: 1px solid rgba(236, 88, 0, 0.34);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(236, 88, 0, 0.15), transparent 48%),
+    radial-gradient(circle at 50% 42%, rgba(0, 150, 255, 0.10), transparent 68%),
+    linear-gradient(160deg, #081523 0%, #02070D 58%, #050E18 100%);
+  box-shadow:
+    0 36px 95px rgba(0, 0, 0, 0.82),
+    0 0 42px rgba(236, 88, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  direction: ltr;
+}
+.mvp-hero-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mvp-orange), var(--mvp-blue), var(--mvp-teal), transparent);
+  z-index: 5;
+}
+
+.mvp-stage-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(3, 10, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+.mvp-stage-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mvp-stage-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.mvp-stage-dots i:nth-child(1) { background: #FF3D57; }
+.mvp-stage-dots i:nth-child(2) { background: #FFAE00; }
+.mvp-stage-dots i:nth-child(3) { background: #27D17F; }
+.mvp-stage-dots span {
+  font: 700 10px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  color: #D0E0EE;
+  margin-left: 6px;
+}
+.mvp-stage-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 9.5px var(--mvp-mono);
+  color: var(--mvp-green);
+}
+.mvp-stage-status .st-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mvp-green);
+  box-shadow: 0 0 8px var(--mvp-green);
+  animation: mvpBlink 1.4s infinite;
+}
+
+.mvp-stage-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(236, 88, 0, 0.12), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 32px 32px;
+  border-radius: 14px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.mvp-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+/* 4 Quick Node Selector Pills Inside Hero Stage */
+.mvp-node-dock {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 8px 10px 10px;
+}
+.mvp-node-pill {
+  padding: 9px 8px;
+  border-radius: 10px;
+  background: rgba(4, 11, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #B9CAD8;
+  text-align: center;
+  font-family: var(--mvp-mono);
+  transition: all 0.25s var(--mvp-ease);
+}
+.mvp-node-pill small {
+  display: block;
+  font-size: 8px;
+  color: var(--mvp-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+.mvp-node-pill strong {
+  display: block;
+  font-size: 10.5px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvp-node-pill:hover,
+.mvp-node-pill.active {
+  border-color: var(--mvp-orange);
+  background: linear-gradient(155deg, rgba(236, 88, 0, 0.22), rgba(5, 13, 22, 0.95));
+  box-shadow: 0 0 20px rgba(236, 88, 0, 0.26);
+  transform: translateY(-2px);
+}
+.mvp-node-pill.active small {
+  color: var(--mvp-orange2);
+}
+
+/* Live Contract Event Stream Console */
+.mvp-stage-console {
+  position: relative;
+  z-index: 5;
+  border-radius: 12px;
+  background: rgba(2, 7, 13, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+}
+.mvp-console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font: 700 9px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  color: var(--mvp-muted);
+}
+.mvp-console-head b {
+  color: var(--mvp-orange);
+}
+.mvp-console-body {
+  padding: 10px 12px;
+  height: 80px;
+  overflow-y: auto;
+  font: 500 10.5px/1.6 var(--mvp-mono);
+  color: #C8D7E4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.log-line .t { color: #6B8296; margin-right: 6px; }
+.log-line .c-or { color: var(--mvp-orange2); font-weight: 700; margin-right: 6px; }
+.log-line .c-gr { color: var(--mvp-green); font-weight: 700; margin-right: 6px; }
+.log-line .c-bl { color: var(--mvp-blue); font-weight: 700; margin-right: 6px; }
+
+/* Bottom Hero Telemetry Strip */
+.mvp-telemetry-rail {
+  position: relative;
+  z-index: 3;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(6, 16, 26, 0.78);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+.mvp-t-item {
+  padding: 16px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+html[dir="rtl"] .mvp-t-item {
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mvp-t-item:last-child {
+  border: 0 !important;
+}
+.mvp-t-item small {
+  display: block;
+  font: 600 9px var(--mvp-mono);
+  letter-spacing: 0.12em;
+  color: var(--mvp-muted);
+}
+.mvp-t-item strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #EAF0F6;
+  margin-top: 6px;
+}
+
+/* =====================================================================
+   SECTION 02: THE 4 FULL-WIDTH HORIZONTAL MVP SIMULATION BAYS
+===================================================================== */
+.mvp-section {
+  position: relative;
+  padding: 92px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mvp-sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 42px;
+  flex-wrap: wrap;
+}
+.mvp-sec-head > div:first-child {
+  max-width: 740px;
+}
+.mvp-sec-head .lead {
+  margin-bottom: 0;
+}
+
+/* Filter Buttons */
+.mvp-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mvp-filter-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.03);
+  color: #B4C4D2;
+  font: 700 10.5px var(--mvp-mono);
+  letter-spacing: 0.04em;
+  transition: all 0.22s var(--mvp-ease);
+}
+.mvp-filter-btn:hover,
+.mvp-filter-btn.active {
+  border-color: var(--mvp-orange);
+  background: linear-gradient(135deg, #EC5800 0%, #B83E00 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(236, 88, 0, 0.28);
+}
+
+/* Stack of 4 Full-Width Horizontal Cards */
+.mvp-bays-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+
+.mvp-bay-card {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(236, 88, 0, 0.30);
+  background:
+    radial-gradient(55% 70% at 96% 6%, rgba(236, 88, 0, 0.12), transparent 68%),
+    radial-gradient(45% 60% at 4% 94%, rgba(0, 150, 255, 0.09), transparent 68%),
+    linear-gradient(160deg, #081523 0%, #030911 55%, #050D17 100%);
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+  transition: transform 0.35s var(--mvp-ease), border-color 0.35s var(--mvp-ease), box-shadow 0.35s var(--mvp-ease);
+}
+.mvp-bay-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mvp-orange), var(--mvp-blue), transparent);
+  opacity: 0.85;
+  z-index: 4;
+}
+.mvp-bay-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(236, 88, 0, 0.65);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.82),
+    0 0 38px rgba(236, 88, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.mvp-bay-card[hidden] {
+  display: none !important;
+}
+
+/* 1. Top Telemetry Bar inside Each Card */
+.mvp-bay-topstrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 28px;
+  background: rgba(2, 8, 15, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mvp-bay-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: ltr;
+}
+.bay-num {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(236, 88, 0, 0.16);
+  border: 1px solid rgba(236, 88, 0, 0.45);
+  font: 800 10.5px var(--mvp-mono);
+  color: var(--mvp-orange2);
+  letter-spacing: 0.1em;
+}
+.bay-contract {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #D2E2F0;
+}
+.mvp-bay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 2. THE WIDE HORIZONTAL SIMULATION DECK
+      Left = Compact Product Thumbnail (265px)
+      Right = Wide Interactive JS Animation Viewport (flex: 1) */
+.mvp-sim-deck {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 18px;
+  margin: 22px 28px 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(2, 7, 13, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.65);
+  direction: ltr;
+}
+
+/* Compact Product Asset Photo Frame */
+.mvp-asset-thumb {
+  position: relative;
+  width: 100%;
+  height: 236px;
+  border-radius: 14px;
+  border: 1px solid rgba(236, 88, 0, 0.35);
+  background: radial-gradient(circle at 50% 50%, rgba(236, 88, 0, 0.16), #030810 78%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+/* Compact Product Asset Photo Frame */
+.mvp-asset-thumb {
+  position: relative;
+  width: 100%;
+  height: 236px;
+  border-radius: 14px;
+  border: 1px solid rgba(236, 88, 0, 0.35);
+  background: radial-gradient(circle at 50% 50%, rgba(236, 88, 0, 0.16), #030810 78%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+.mvp-asset-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* موقعیت پیش‌فرض برای پهپاد، ماشین و اسکرو */
+  transition: transform 0.55s var(--mvp-ease);
+  filter: contrast(1.06) saturate(1.06);
+}
+
+/* Fix ONLY for the Airplane image (Bay 01) so it doesn't break others! */
+#bay-aviation .mvp-asset-thumb img {
+  object-position: 20% center;
+}
+
+.mvp-bay-card:hover .mvp-asset-thumb img {
+  transform: scale(1.06);
+}
+.mvp-bay-card:hover .mvp-asset-thumb img {
+  transform: scale(1.06);
+}
+.mvp-asset-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 8, 15, 0.55) 0%, transparent 35%, transparent 55%, rgba(2, 8, 15, 0.92) 100%);
+  pointer-events: none;
+}
+.mvp-bay-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mvp-blue), var(--mvp-orange), transparent);
+  box-shadow: 0 0 14px var(--mvp-orange);
+  z-index: 2;
+  animation: mvpScanSweep 4.2s linear infinite;
+  pointer-events: none;
+}
+.thumb-top,
+.thumb-bot {
+  position: relative;
+  z-index: 3;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 9.5px var(--mvp-mono);
+  letter-spacing: 0.08em;
+}
+.thumb-top span {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(2, 9, 17, 0.85);
+  border: 1px solid rgba(236, 88, 0, 0.45);
+  color: #FFB380;
+}
+.thumb-bot {
+  color: #EAF2FA;
+  background: linear-gradient(180deg, transparent, rgba(2, 8, 15, 0.95));
+}
+
+/* Wide JS Simulation Stage */
+.mvp-sim-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 236px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 150, 255, 0.28);
+  background:
+    radial-gradient(circle at 60% 45%, rgba(236, 88, 0, 0.11), transparent 55%),
+    radial-gradient(circle at 25% 55%, rgba(0, 150, 255, 0.10), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px) 0 0 / 28px 28px,
+    #030A13;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.bay-sim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.sim-vp-head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font: 700 9.5px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  color: #8FA6BA;
+  pointer-events: none;
+}
+.sim-vp-head b {
+  color: var(--mvp-teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Interactive 4-Step State Machine Bar Docked Inside the Wide Sim Viewport */
+.mvp-state-bar {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  direction: ltr;
+}
+.mvp-state-bar .st-node {
+  padding: 8px 8px;
+  border-radius: 9px;
+  background: rgba(3, 10, 19, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  text-align: center;
+  font-family: var(--mvp-mono);
+  transition: all 0.25s;
+}
+.mvp-state-bar .st-node b {
+  display: block;
+  font-size: 9.5px;
+  color: var(--mvp-orange);
+  margin-bottom: 2px;
+}
+.mvp-state-bar .st-node small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--mvp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mvp-state-bar .st-node.active {
+  border-color: var(--mvp-orange);
+  background: rgba(236, 88, 0, 0.16);
+  box-shadow: 0 0 16px rgba(236, 88, 0, 0.24);
+}
+.mvp-state-bar .st-node.active small {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 3. Bottom Content, Specs & Launch Button Row inside Each Wide Card
+      Balanced so the Launch Button sits cleanly at the far bottom-right corner! */
+.mvp-bay-body {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 28px;
+  padding: 22px 28px 26px;
+  align-items: end;
+}
+.mvp-bay-kicker {
+  display: inline-block;
+  font: 700 10.5px var(--mvp-mono);
+  letter-spacing: 0.13em;
+  color: var(--mvp-orange);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.mvp-bay-info h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+.mvp-bay-info p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #A6B6C5;
+  margin-bottom: 0;
+}
+
+.mvp-bay-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mvp-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.mvp-spec-box {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(3, 10, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.mvp-spec-box small {
+  display: block;
+  font: 600 8.5px var(--mvp-mono);
+  letter-spacing: 0.1em;
+  color: var(--mvp-muted);
+  margin-bottom: 4px;
+}
+.mvp-spec-box strong {
+  display: block;
+  font-size: 11.5px;
+  color: #EEF4FA;
+}
+
+/* Footer inside right column: Ping left, Launch Simulator pinned to FAR BOTTOM-RIGHT */
+.mvp-bay-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  width: 100%;
+}
+.mvp-bay-Callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mvp-btn-preview {
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 150, 255, 0.42);
+  background: rgba(0, 150, 255, 0.10);
+  color: #80D0FF;
+  font: 700 10px var(--mvp-mono);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.mvp-btn-preview:hover {
+  background: var(--mvp-blue);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(0, 150, 255, 0.38);
+}
+.mvp-ping-output {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--mvp-green);
+  direction: ltr;
+}
+.mvp-launch-btn {
+  margin-left: auto !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+html[dir="rtl"] .mvp-launch-btn {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* =====================================================================
+   SECTION 03: REDESIGNED 4-STEP EXECUTION PIPELINE (BRAND COLORS)
+===================================================================== */
+.mvp-pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+}
+.mvp-pipe-step {
+  --step-accent: var(--mvp-orange);
+  position: relative;
+  overflow: hidden;
+  padding: 28px 22px 26px;
+  border-radius: 22px;
+  background:
+    radial-gradient(180px 140px at 90% 0%, color-mix(in srgb, var(--step-accent) 22%, transparent), transparent 72%),
+    linear-gradient(165deg, rgba(11, 24, 38, 0.96) 0%, rgba(3, 9, 16, 0.98) 100%);
+  border: 1px solid color-mix(in srgb, var(--step-accent) 36%, rgba(255, 255, 255, 0.08));
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: transform 0.3s var(--mvp-ease), border-color 0.3s var(--mvp-ease), box-shadow 0.3s var(--mvp-ease);
+}
+.mvp-pipe-step:nth-child(1) { --step-accent: #EC5800; }
+.mvp-pipe-step:nth-child(2) { --step-accent: #0096FF; }
+.mvp-pipe-step:nth-child(3) { --step-accent: #FF7A24; }
+.mvp-pipe-step:nth-child(4) { --step-accent: #27D17F; }
+
+/* Top glowing laser bar on each step card */
+.mvp-pipe-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--step-accent), transparent);
+  box-shadow: 0 0 16px var(--step-accent);
+}
+/* Giant holographic watermark number in background */
+.mvp-pipe-step::after {
+  content: attr(data-step);
+  position: absolute;
+  right: 14px;
+  bottom: -10px;
+  font: 900 68px/1 var(--mvp-mono);
+  color: var(--step-accent);
+  opacity: 0.07;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+html[dir="rtl"] .mvp-pipe-step::after {
+  right: auto;
+  left: 14px;
+}
+.mvp-pipe-step:hover {
+  transform: translateY(-6px);
+  border-color: var(--step-accent);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.8),
+    0 0 32px color-mix(in srgb, var(--step-accent) 24%, transparent);
+}
+.mvp-pipe-step:hover::after {
+  opacity: 0.14;
+  transform: scale(1.06);
+}
+
+.pipe-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pipe-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--step-accent) 15%, rgba(4, 12, 20, 0.9));
+  border: 1px solid color-mix(in srgb, var(--step-accent) 50%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--step-accent) 25%, transparent);
+  display: grid;
+  place-items: center;
+  color: var(--step-accent);
+}
+.pipe-icon-box svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mvp-pipe-step .p-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--step-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--step-accent) 45%, transparent);
+  font: 700 10px var(--mvp-mono);
+  color: #FFFFFF;
+  letter-spacing: 0.08em;
+}
+.mvp-pipe-step .p-num i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--step-accent);
+  box-shadow: 0 0 8px var(--step-accent);
+}
+.mvp-pipe-step h4 {
+  font-size: 18.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+.mvp-pipe-step p {
+  font-size: 13.5px;
+  color: #A8B8C8;
+  line-height: 1.68;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Shared Bottom Bar */
+.mvp-page .p-next-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px 40px;
+  border-radius: 22px;
+  background:
+    radial-gradient(380px 180px at 0% 0%, rgba(236, 88, 0, 0.14), transparent 70%),
+    linear-gradient(160deg, rgba(10, 22, 35, 0.92), rgba(3, 9, 16, 0.96));
+  border: 1px solid rgba(236, 88, 0, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Always visible */
+.mvp-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s var(--mvp-ease);
+}
+
+@keyframes mvpBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes mvpScanSweep {
+  0% { top: -15%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 115%; opacity: 0; }
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+===================================================================== */
+@media (max-width: 1080px) {
+  .mvp-hero-grid,
+  .mvp-bay-body {
+    grid-template-columns: 1fr;
+  }
+  .mvp-sim-deck {
+    grid-template-columns: 220px 1fr;
+  }
+  .mvp-telemetry-rail,
+  .mvp-pipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mvp-t-item:nth-child(2) {
+    border-right: 0;
+  }
+  .mvp-t-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 760px) {
+  .mvp-page .wrap {
+    width: calc(100% - 28px);
+  }
+  .mvp-hero {
+    padding-top: calc(var(--nav-h, 72px) + 24px);
+  }
+  .mvp-sim-deck {
+    grid-template-columns: 1fr;
+    margin: 16px 16px 0;
+  }
+  .mvp-asset-thumb {
+    height: 190px;
+  }
+  .mvp-hero-meta,
+  .mvp-node-dock,
+  .mvp-telemetry-rail,
+  .mvp-state-bar,
+  .mvp-spec-grid,
+  .mvp-pipe-grid {
+    grid-template-columns: 1fr;
+  }
+  .mvp-t-item {
+    border-right: 0 !important;
+    border-left: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mvp-bay-topstrip,
+  .mvp-bay-body {
+    padding: 18px 16px;
+  }
+  .mvp-page .p-next-bar {
+    padding: 24px 20px;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-fa="پرش به محتوای اصلی">Skip to content</a>
+<div aria-hidden="true" id="top"></div>
+
+<!-- ================================================
+     NAVIGATION (SHARED AERVYNX SHELL)
+================================================= -->
+<header class="nav scrolled" id="nav">
+ <div class="wrap nav__in">
+  <a aria-label="Aervynx home" class="logo" href="index.html">
+   <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 28 16 3l13 25h-6.5L16 14.5 9.5 28z" fill="currentColor"></path></svg>Aervynx
+  </a>
+  <nav aria-label="Primary" class="menu" id="menu">
+   <ul id="links">
+    <li><a class="l" data-en="Home" data-fa="خانه" href="index.html#home">Home</a></li>
+    <li><a class="l" data-en="Products" data-fa="محصولات" href="index.html#products">Products</a></li>
+    <li><a aria-current="true" class="l" data-en="MVP Sandbox" data-fa="آزمایشگاه MVP" href="#mvp-hero">MVP Sandbox</a></li>
+    <li><a class="l" data-en="Simulation Bays" data-fa="ماژول‌های تست" href="#mvp-modules">Simulation Bays</a></li>
+    <li><a class="l" data-en="Execution Flow" data-fa="چرخه اجرا" href="#mvp-pipeline">Execution Flow</a></li>
+    <li><a class="l" data-en="Pitch Deck" data-fa="پیچ‌دک" href="aervynx_one_pitch_deck.html" target="_blank">Pitch Deck</a></li>
+   </ul>
+   <div class="menu__cta">
+    <button aria-label="Switch language" class="btn-lang" id="lang-switch" type="button">
+     <svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>
+     <span class="lang-code active" data-target="en">EN</span><span class="lang-sep">/</span><span class="lang-code" data-target="fa">FA</span>
+    </button>
+    <div id="wallet-root" style="display:contents"></div>
+   </div>
+  </nav>
+  <button aria-controls="menu" aria-expanded="false" aria-label="Toggle menu" class="burger" id="burger" type="button"></button>
+ </div>
+</header>
+
+<main class="mvp-page" id="main">
+
+<!-- ================================================
+     SECTION 01: HERO — ON-CHAIN EXECUTION SANDBOX
+================================================= -->
+<section class="mvp-hero" id="mvp-hero">
+ <div class="wrap">
+  <div class="mvp-hero-grid">
+   
+   <!-- Left Column: MVP Narrative & Sandbox Controls -->
+   <div class="mvp-hero-copy mvp-reveal">
+    <div class="mvp-badge-row">
+     <span class="eyebrow" data-en="AERVYNX PROTOCOL · ON-CHAIN TESTBED" data-fa="پروتکل AERVYNX · محیط تست درون‌زنجیره‌ای">AERVYNX PROTOCOL · ON-CHAIN TESTBED</span>
+     <span class="mvp-pill mvp-pill--live"><i></i><span data-en="SANDBOX V1.0 · DOTONE 505" data-fa="محیط سندباکس نسخه ۱.۰ · زنجیره ۵۰۵">SANDBOX V1.0 · DOTONE 505</span></span>
+    </div>
+
+    <h1 data-en="Connect Wallet.<br><em>Execute Contracts.</em><br>Verify the MVP."
+        data-fa="کیف‌پول را متصل کن.<br><em>قراردادها را اجرا کن.</em><br>نسخه MVP را بیازمای.">
+     Connect Wallet.<br/><em>Execute Contracts.</em><br/>Verify the MVP.
+    </h1>
+
+    <p class="lead"
+       data-en="Welcome to the interactive Aervynx MVP command center. Select any of our four flagship modules below—Flight Ticket NFTs, Tokenized Drones, Tokenized Vehicles, or Smart Escrow—to simulate live contract execution and inspect wallet state transitions."
+       data-fa="به مرکز فرماندهی و تست تعاملی نسخه اولیه (MVP) اکوسیستم Aervynx خوش آمدید. هر یک از چهار محصول اصلی در پایین (ان‌اف‌تی هواپیما، پهپاد توکنایزشده، خودروی توکنایزشده و قرارداد اسکرو) را انتخاب کنید تا وارد محیط شبیه‌ساز آن شوید و اجرای قراردادهای هوشمند را روی کیف‌پول خود تست کنید.">
+     Welcome to the interactive Aervynx MVP command center. Select any of our four flagship modules below—Flight Ticket NFTs, Tokenized Drones, Tokenized Vehicles, or Smart Escrow—to simulate live contract execution and inspect wallet state transitions.
+    </p>
+
+    <div class="mvp-hero-mantra" data-en="Zero theoretical slides. Pure interactive contract execution." data-fa="فراتر از اسلایدهای تئوری؛ اجرای زنده و تعاملی منطق قراردادهای هوشمند.">
+     Zero theoretical slides. Pure interactive contract execution.
+    </div>
+
+    <div class="mvp-hero-actions">
+     <a class="btn" href="#mvp-modules">
+      <span data-en="Select Simulation Bay ↓" data-fa="انتخاب ماژول شبیه‌ساز ↓">Select Simulation Bay ↓</span>
+     </a>
+     <button class="btn btn--ghost" id="btn-ping-rpc" type="button">
+      <span data-en="⚡ Ping Chain 505 Nodes" data-fa="⚡ تست اتصال نودهای زنجیره ۵۰۵">⚡ Ping Chain 505 Nodes</span>
+     </button>
+    </div>
+
+    <div class="mvp-hero-meta">
+     <div>
+      <small data-en="TARGET NETWORK" data-fa="شبکه هدف">TARGET NETWORK</small>
+      <strong data-en="DotOne Chain (ID: 505)" data-fa="شبکه دات‌وان (ID: 505)">DotOne Chain (ID: 505)</strong>
+     </div>
+     <div>
+      <small data-en="EXECUTABLE BAYS" data-fa="محصولات قابل تست">EXECUTABLE BAYS</small>
+      <strong data-en="Flight · Drone · Car · Escrow" data-fa="هواپیما · پهپاد · ماشین · اسکرو">Flight · Drone · Car · Escrow</strong>
+     </div>
+     <div>
+      <small data-en="WALLET MODE" data-fa="حالت کیف‌پول">WALLET MODE</small>
+      <strong data-en="EIP-712 & Simulated Tx" data-fa="امضای EIP-712 و تست تراکنش">EIP-712 & Simulated Tx</strong>
+     </div>
+    </div>
+   </div>
+
+   <!-- Right Column: Interactive JS Contract Execution Reactor & Live Terminal -->
+   <div class="mvp-hero-stage mvp-reveal" aria-label="Interactive Smart Contract Execution Visualizer">
+    <div class="mvp-stage-top">
+     <div class="mvp-stage-dots">
+      <i></i><i></i><i></i>
+      <span>AERVYNX_EVM_SANDBOX // CHAIN_505</span>
+     </div>
+     <div class="mvp-stage-status">
+      <span class="st-dot"></span>
+      <b id="mvp-rpc-latency">RPC: 14ms · SYNCED</b>
+     </div>
+    </div>
+
+    <!-- High-DPI JS Canvas: Renders Circular Core + 4 Clickable Contract Nodes -->
+    <div class="mvp-stage-canvas-wrap">
+     <canvas class="mvp-stage-canvas" id="mvp-hero-canvas"></canvas>
+     
+     <!-- Quick Interactive Node Triggers Overlaid on Canvas -->
+     <div class="mvp-node-dock" id="mvp-node-dock">
+      <button type="button" class="mvp-node-pill active" data-target-bay="0">
+       <small>BAY 01</small><strong data-en="Flight NFT" data-fa="NFT هواپیما">Flight NFT</strong>
+      </button>
+      <button type="button" class="mvp-node-pill" data-target-bay="1">
+       <small>BAY 02</small><strong data-en="Drone RWA" data-fa="پهپاد RWA">Drone RWA</strong>
+      </button>
+      <button type="button" class="mvp-node-pill" data-target-bay="2">
+       <small>BAY 03</small><strong data-en="Vehicle RWA" data-fa="ماشین RWA">Vehicle RWA</strong>
+      </button>
+      <button type="button" class="mvp-node-pill" data-target-bay="3">
+       <small>BAY 04</small><strong data-en="Smart Escrow" data-fa="قرارداد اسکرو">Smart Escrow</strong>
+      </button>
+     </div>
+    </div>
+
+    <!-- Bottom Live Contract Telemetry Console -->
+    <div class="mvp-stage-console">
+     <div class="mvp-console-head">
+      <span data-en="LIVE CONTRACT EVENT STREAM" data-fa="جریان زنده رویدادهای قرارداد هوشمند">LIVE CONTRACT EVENT STREAM</span>
+      <b id="mvp-block-counter">BLOCK #505,892</b>
+     </div>
+     <div class="mvp-console-body" id="mvp-console-log">
+      <div class="log-line"><span class="t">[00:00.12]</span> <span class="c-or">EVM_INIT</span> Sandbox environment initialized on Chain ID 505.</div>
+      <div class="log-line"><span class="t">[00:00.48]</span> <span class="c-gr">VERIFIED</span> Click any contract node above or below to route test transactions.</div>
+     </div>
+    </div>
+   </div>
+
+  </div>
+
+  <!-- Horizontal Telemetry Status Strip -->
+  <div class="mvp-telemetry-rail mvp-reveal">
+   <div class="mvp-t-item">
+    <small data-en="SANDBOX STATE" data-fa="وضعیت سندباکس">SANDBOX STATE</small>
+    <strong><i class="dot-green"></i> <span data-en="ALL 4 BAYS OPERATIONAL" data-fa="هر ۴ ماژول آماده اجرا">ALL 4 BAYS OPERATIONAL</span></strong>
+   </div>
+   <div class="mvp-t-item">
+    <small data-en="SMART CONTRACT SUITE" data-fa="مجموعه قراردادهای هوشمند">SMART CONTRACT SUITE</small>
+    <strong class="mono">Solidity 0.8.24 · Foundry</strong>
+   </div>
+   <div class="mvp-t-item">
+    <small data-en="SIGNATURE STANDARD" data-fa="استاندارد امضا و توکن">SIGNATURE STANDARD</small>
+    <strong class="mono">ERC-721 · ERC-20 Snapshot · EIP-712</strong>
+   </div>
+   <div class="mvp-t-item">
+    <small data-en="EXECUTION SAFETY" data-fa="امنیت اجرای تست">EXECUTION SAFETY</small>
+    <strong style="color:#FF944D" data-en="ISOLATED DEMO · ZERO REAL FUNDS RISK" data-fa="محیط ایزوله · بدون ریسک دارایی واقعی">ISOLATED DEMO · ZERO REAL FUNDS RISK</strong>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ================================================
+     SECTION 02: THE 4 FULL-WIDTH HORIZONTAL MVP SIMULATION BAYS
+     1. NFT Aviation | 2. Tokenized Drones | 3. Tokenized Vehicles | 4. Smart Escrow
+================================================= -->
+<section class="mvp-section" id="mvp-modules">
+ <div class="wrap">
+  
+  <div class="mvp-sec-head mvp-reveal">
+   <div>
+    <span class="eyebrow" data-en="01 / EXECUTABLE SIMULATION BAYS" data-fa="۰۱ / ماژول‌های اجرایی شبیه‌ساز">01 / EXECUTABLE SIMULATION BAYS</span>
+    <h2 data-en="Four Core Product Simulators.<br><em>Select a Bay to Run.</em>"
+        data-fa="چهار شبیه‌ساز اصلی محصولات؛<br><em>ماژول موردنظر را برای اجرا انتخاب کنید.</em>">
+     Four Core Product Simulators.<br/><em>Select a Bay to Run.</em>
+    </h2>
+    <p class="lead"
+       data-en="Each wide horizontal bay below houses a compact product asset module alongside a dedicated live JavaScript simulation viewport. Preview the on-chain workflow here, then launch the product's dedicated test page."
+       data-fa="هر یک از کارت‌های افقی و عریض زیر شامل تصویر محصول در کنار مانیتور اختصاصی شبیه‌ساز (مجهز به انیمیشن زنده جاوا اسکریپت) است. چرخه تراکنش را بررسی کرده و با کلیک روی دکمه پایینِ سمت راست هر کارت، وارد صفحه تست اختصاصی آن محصول شوید.">
+     Each wide horizontal bay below houses a compact product asset module alongside a dedicated live JavaScript simulation viewport. Preview the on-chain workflow here, then launch the product's dedicated test page.
+    </p>
+   </div>
+   <div class="mvp-filter-pills" id="mvp-bay-filters" role="group" aria-label="Filter MVP Bays">
+    <button type="button" class="mvp-filter-btn active" data-bay-filter="all" data-en="All Bays (04)" data-fa="همه ماژول‌ها (۰۴)">All Bays (04)</button>
+    <button type="button" class="mvp-filter-btn" data-bay-filter="aviation" data-en="01 · Flight NFT" data-fa="۰۱ · ان‌اف‌تی هواپیما">01 · Flight NFT</button>
+    <button type="button" class="mvp-filter-btn" data-bay-filter="drones" data-en="02 · Drone RWA" data-fa="۰۲ · پهپاد">02 · Drone RWA</button>
+    <button type="button" class="mvp-filter-btn" data-bay-filter="vehicles" data-en="03 · Vehicle RWA" data-fa="۰۳ · ماشین">03 · Vehicle RWA</button>
+    <button type="button" class="mvp-filter-btn" data-bay-filter="escrow" data-en="04 · Smart Escrow" data-fa="۰۴ · قرارداد اسکرو">04 · Smart Escrow</button>
+   </div>
+  </div>
+
+  <!-- STACK OF 4 FULL-WIDTH HORIZONTAL MVP CARDS -->
+  <div class="mvp-bays-stack" id="mvp-bays-stack">
+
+   <!-- =========================================================
+        BAY 01: NFT FLIGHT TICKETS & AVIATION (ان اف تی هواپیما)
+   ========================================================== -->
+   <article class="mvp-bay-card mvp-reveal" data-bay-category="aviation" id="bay-aviation">
+    <div class="mvp-bay-topstrip">
+     <div class="mvp-bay-id">
+      <span class="bay-num">BAY // 01</span>
+      <span class="bay-contract mono">CONTRACT: AviationTicketNFT.sol</span>
+     </div>
+     <div class="mvp-bay-badges">
+      <span class="mvp-pill"><i></i><span data-en="ERC-721 SEAT NFT + BNPL" data-fa="بلیت پرواز NFT + خرید اقساطی">ERC-721 SEAT NFT + BNPL</span></span>
+      <span class="mvp-pill mvp-pill--green"><i></i><span data-en="READY FOR WALLET TEST" data-fa="آماده تست با کیف‌پول">READY FOR WALLET TEST</span></span>
+     </div>
+    </div>
+
+    <!-- WIDE SIMULATION BOX: [ Compact Photo Left | Wide JS Animation Stage Right ] -->
+    <div class="mvp-sim-deck">
+     <div class="mvp-asset-thumb">
+      <img src="assets/nft-aviation.PNG" alt="Aervynx NFT Flight Tickets & Aviation" loading="lazy"/>
+      <div class="mvp-bay-scanline"></div>
+      <div class="thumb-top"><span>ASSET #01</span></div>
+      <div class="thumb-bot"><span class="mono">FLIGHT_NFT // IKA-DXB</span></div>
+     </div>
+
+     <div class="mvp-sim-viewport">
+      <canvas class="bay-sim-canvas" id="bay-canvas-0"></canvas>
+      <div class="sim-vp-head">
+       <span>SIMULATION MONITOR // AVIATION_TICKET_MINT</span>
+       <b><i class="dot-green"></i> LIVE TELEMETRY</b>
+      </div>
+      <div class="mvp-state-bar" data-state-group="0">
+       <span class="st-node active"><b>01</b> <small data-en="Select Flight" data-fa="انتخاب پرواز">Select Flight</small></span>
+       <span class="st-node"><b>02</b> <small data-en="Check Tier NFT" data-fa="بررسی NFT اقساط">Check Tier NFT</small></span>
+       <span class="st-node"><b>03</b> <small data-en="Mint Ticket NFT" data-fa="مینت بلیت NFT">Mint Ticket NFT</small></span>
+       <span class="st-node"><b>04</b> <small data-en="Gate Verification" data-fa="تایید گیت پرواز">Gate Verification</small></span>
+      </div>
+     </div>
+    </div>
+
+    <!-- BOTTOM DETAILS & LAUNCH ROW -->
+    <div class="mvp-bay-body">
+     <div class="mvp-bay-info">
+      <span class="mvp-bay-kicker" data-en="WEB3 AVIATION & INSTALLMENT TICKETING" data-fa="هوانوردی Web3 و بلیت پرواز توکنایزشده">WEB3 AVIATION & INSTALLMENT TICKETING</span>
+      <h3 data-en="NFT Airline Tickets & BNPL Flight Booking Simulator"
+          data-fa="شبیه‌ساز بلیت هواپیمای NFT و رزرو اقساطی پرواز (BNPL)">
+       NFT Airline Tickets & BNPL Flight Booking Simulator
+      </h3>
+      <p data-en="Mint real-world airline seat inventory as tradable on-chain NFTs. Connect your wallet to select a flight route, apply native DOTO token discounts or unlock 4-part Buy-Now-Pay-Later (BNPL) installments via Credit-Tier NFTs, and receive the boarding pass NFT directly in your wallet."
+         data-fa="صندلی‌های پروازهای واقعی را در قالب توکن‌های غیرمثلی (NFT) قابل معامله روی کیف‌پول خود مینت کنید. در این شبیه‌ساز می‌توانید مسیر پروازی را انتخاب کرده، تخفیف توکن بومی DOTO یا خرید اقساطی ۴ مرحله‌ای (BNPL) را فعال نمایید و کارت پرواز NFT را مستقیماً در کیف‌پول خود تحویل بگیرید.">
+       Mint real-world airline seat inventory as tradable on-chain NFTs. Connect your wallet to select a flight route, apply native DOTO token discounts or unlock 4-part Buy-Now-Pay-Later (BNPL) installments via Credit-Tier NFTs, and receive the boarding pass NFT directly in your wallet.
+      </p>
+     </div>
+
+     <div class="mvp-bay-controls">
+      <div class="mvp-spec-grid">
+       <div class="mvp-spec-box">
+        <small data-en="ON-CHAIN FUNCTIONS" data-fa="توابع قرارداد">ON-CHAIN FUNCTIONS</small>
+        <strong class="mono">mintTicket() · bookBNPL()</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="TOKEN STANDARD" data-fa="استاندارد توکن">TOKEN STANDARD</small>
+        <strong class="mono">ERC-721 · ERC-4907</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="WALLET INTERACTION" data-fa="عملیات کیف‌پول">WALLET INTERACTION</small>
+        <strong data-en="Mint Boarding Pass NFT" data-fa="مینت بلیت و تقسیط BNPL">Mint Boarding Pass NFT</strong>
+       </div>
+      </div>
+
+      <div class="mvp-bay-footer">
+       <div class="mvp-bay-Callout">
+        <button type="button" class="mvp-btn-preview" data-preview-bay="0">
+         <span data-en="▶ Ping State" data-fa="▶ تست وضعیت">▶ Ping State</span>
+        </button>
+        <span class="mono mvp-ping-output" id="ping-out-0">STATE: SEAT_INVENTORY_OPEN</span>
+       </div>
+       <a class="btn mvp-launch-btn" href="mvp-aviation.html">
+        <span data-en="Launch Flight NFT Simulator ↗" data-fa="ورود به شبیه‌ساز NFT هواپیما ↗">Launch Flight NFT Simulator ↗</span>
+       </a>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- =========================================================
+        BAY 02: TOKENIZED CARGO DRONES (پهپاد توکنایزشده)
+   ========================================================== -->
+   <article class="mvp-bay-card mvp-reveal" data-bay-category="drones" id="bay-drones">
+    <div class="mvp-bay-topstrip">
+     <div class="mvp-bay-id">
+      <span class="bay-num">BAY // 02</span>
+      <span class="bay-contract mono">CONTRACT: DroneFleetRWA.sol</span>
+     </div>
+     <div class="mvp-bay-badges">
+      <span class="mvp-pill"><i></i><span data-en="50/50 DRONE FLEET YIELD" data-fa="تسهیم ۵۰/۵۰ سود ناوگان پهپاد">50/50 DRONE FLEET YIELD</span></span>
+      <span class="mvp-pill mvp-pill--green"><i></i><span data-en="READY FOR WALLET TEST" data-fa="آماده تست با کیف‌پول">READY FOR WALLET TEST</span></span>
+     </div>
+    </div>
+
+    <!-- WIDE SIMULATION BOX: [ Compact Photo Left | Wide JS Animation Stage Right ] -->
+    <div class="mvp-sim-deck">
+     <div class="mvp-asset-thumb">
+      <img src="assets/tokenized-drones3.png" alt="Aervynx Tokenized Cargo Drones RWA" loading="lazy"/>
+      <div class="mvp-bay-scanline"></div>
+      <div class="thumb-top"><span>ASSET #02</span></div>
+      <div class="thumb-bot"><span class="mono">DRONE_RWA // FLT-505</span></div>
+     </div>
+
+     <div class="mvp-sim-viewport">
+      <canvas class="bay-sim-canvas" id="bay-canvas-1"></canvas>
+      <div class="sim-vp-head">
+       <span>SIMULATION MONITOR // DRONE_FLEET_WATERFALL</span>
+       <b><i class="dot-green"></i> LIVE TELEMETRY</b>
+      </div>
+      <div class="mvp-state-bar" data-state-group="1">
+       <span class="st-node active"><b>01</b> <small data-en="Mint Drone RWA" data-fa="مینت واحد پهپاد">Mint Drone RWA</small></span>
+       <span class="st-node"><b>02</b> <small data-en="Log Cargo Sortie" data-fa="ثبت درآمد پرواز">Log Cargo Sortie</small></span>
+       <span class="st-node"><b>03</b> <small data-en="50/50 Net Split" data-fa="تسهیم ۵۰/۵۰ سود">50/50 Net Split</small></span>
+       <span class="st-node"><b>04</b> <small data-en="Claim Drone Yield" data-fa="برداشت سود به والت">Claim Drone Yield</small></span>
+      </div>
+     </div>
+    </div>
+
+    <!-- BOTTOM DETAILS & LAUNCH ROW -->
+    <div class="mvp-bay-body">
+     <div class="mvp-bay-info">
+      <span class="mvp-bay-kicker" data-en="AERIAL LOGISTICS RWA & PROFIT POOLS" data-fa="دارایی واقعی (RWA) لجستیک هوایی و استخر سود">AERIAL LOGISTICS RWA & PROFIT POOLS</span>
+      <h3 data-en="Tokenized Cargo Drones & 50/50 Fleet Yield Simulator"
+          data-fa="شبیه‌ساز پهپادهای باری توکنایزشده و تسهیم سود ناوگان">
+       Tokenized Cargo Drones & 50/50 Fleet Yield Simulator
+      </h3>
+      <p data-en="Participate in autonomous delivery drone economics on-chain. Acquire fractional drone fleet tokens, simulate cargo delivery sorties and battery/maintenance deductions, freeze the period-close snapshot, and claim your pro-rata share of the 50% Token Holder Net Profit Pool."
+         data-fa="در اقتصاد ناوگان پهپادهای ترابری خودکار به صورت درون‌زنجیره‌ای مشارکت کنید. واحدهای توکنایزشده پهپاد را در کیف‌پول خود مینت کنید، درآمد ماموریت‌های هوایی و کسر هزینه‌های تعمیر و نگهداری را شبیه‌سازی نمایید و سهم خود از استخر ۵۰ درصدی سود خالص هولدرها را برداشت کنید.">
+       Participate in autonomous delivery drone economics on-chain. Acquire fractional drone fleet tokens, simulate cargo delivery sorties and battery/maintenance deductions, freeze the period-close snapshot, and claim your pro-rata share of the 50% Token Holder Net Profit Pool.
+      </p>
+     </div>
+
+     <div class="mvp-bay-controls">
+      <div class="mvp-spec-grid">
+       <div class="mvp-spec-box">
+        <small data-en="ON-CHAIN FUNCTIONS" data-fa="توابع قرارداد">ON-CHAIN FUNCTIONS</small>
+        <strong class="mono">mintDroneUnit() · claimYield()</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="YIELD WATERFALL" data-fa="مدل تقسیم سود">YIELD WATERFALL</small>
+        <strong class="mono">50% Holders / 50% Operator</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="WALLET INTERACTION" data-fa="عملیات کیف‌پول">WALLET INTERACTION</small>
+        <strong data-en="Mint RWA & Claim Profit" data-fa="مینت سهم پهپاد و دریافت سود">Mint RWA & Claim Profit</strong>
+       </div>
+      </div>
+
+      <div class="mvp-bay-footer">
+       <div class="mvp-bay-Callout">
+        <button type="button" class="mvp-btn-preview" data-preview-bay="1">
+         <span data-en="▶ Ping State" data-fa="▶ تست وضعیت">▶ Ping State</span>
+        </button>
+        <span class="mono mvp-ping-output" id="ping-out-1">STATE: DRONE_POOL_ACTIVE</span>
+       </div>
+       <a class="btn mvp-launch-btn" href="mvp-drones.html">
+        <span data-en="Launch Drone RWA Simulator ↗" data-fa="ورود به شبیه‌ساز پهپاد ↗">Launch Drone RWA Simulator ↗</span>
+       </a>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- =========================================================
+        BAY 03: TOKENIZED COMMERCIAL VEHICLES (ماشین / خودرو)
+   ========================================================== -->
+   <article class="mvp-bay-card mvp-reveal" data-bay-category="vehicles" id="bay-vehicles">
+    <div class="mvp-bay-topstrip">
+     <div class="mvp-bay-id">
+      <span class="bay-num">BAY // 03</span>
+      <span class="bay-contract mono">CONTRACT: VehicleSPVPool.sol</span>
+     </div>
+     <div class="mvp-bay-badges">
+      <span class="mvp-pill"><i></i><span data-en="SPV FRACTIONAL MOBILITY" data-fa="مالکیت کسری خودرو (SPV)">SPV FRACTIONAL MOBILITY</span></span>
+      <span class="mvp-pill mvp-pill--green"><i></i><span data-en="READY FOR WALLET TEST" data-fa="آماده تست با کیف‌پول">READY FOR WALLET TEST</span></span>
+     </div>
+    </div>
+
+    <!-- WIDE SIMULATION BOX: [ Compact Photo Left | Wide JS Animation Stage Right ] -->
+    <div class="mvp-sim-deck">
+     <div class="mvp-asset-thumb">
+      <img src="assets/tokenized-vehicles3.png" alt="Aervynx Tokenized Commercial Vehicles RWA" loading="lazy"/>
+      <div class="mvp-bay-scanline"></div>
+      <div class="thumb-top"><span>ASSET #03</span></div>
+      <div class="thumb-bot"><span class="mono">VEHICLE_SPV // VHC-505</span></div>
+     </div>
+
+     <div class="mvp-sim-viewport">
+      <canvas class="bay-sim-canvas" id="bay-canvas-2"></canvas>
+      <div class="sim-vp-head">
+       <span>SIMULATION MONITOR // VEHICLE_SPV_TELEMETRY</span>
+       <b><i class="dot-green"></i> LIVE TELEMETRY</b>
+      </div>
+      <div class="mvp-state-bar" data-state-group="2">
+       <span class="st-node active"><b>01</b> <small data-en="Join Vehicle SPV" data-fa="ورود به SPV خودرو">Join Vehicle SPV</small></span>
+       <span class="st-node"><b>02</b> <small data-en="Track Mileage" data-fa="ثبت کارکرد خودرو">Track Mileage</small></span>
+       <span class="st-node"><b>03</b> <small data-en="Deduct Reserves" data-fa="کسر استهلاک و بیمه">Deduct Reserves</small></span>
+       <span class="st-node"><b>04</b> <small data-en="Withdraw Payout" data-fa="برداشت سود خودرو">Withdraw Payout</small></span>
+      </div>
+     </div>
+    </div>
+
+    <!-- BOTTOM DETAILS & LAUNCH ROW -->
+    <div class="mvp-bay-body">
+     <div class="mvp-bay-info">
+      <span class="mvp-bay-kicker" data-en="MOBILITY ASSETS & DEDICATED SPV ENTITIES" data-fa="دارایی‌های حمل‌ونقل و نهادهای حقوقی اختصاصی (SPV)">MOBILITY ASSETS & DEDICATED SPV ENTITIES</span>
+      <h3 data-en="Tokenized Commercial Vehicles & SPV Revenue Simulator"
+          data-fa="شبیه‌ساز خودروهای تجاری توکنایزشده و عواید SPV">
+       Tokenized Commercial Vehicles & SPV Revenue Simulator
+      </h3>
+      <p data-en="Test fractional participation in commercial mobility vehicles held inside dedicated Special Purpose Vehicles (SPVs). Mint vehicle SPV tokens, simulate commercial trip revenue, account for insurance and depreciation reserves on-chain, and withdraw your period distribution."
+         data-fa="مشارکت کسری در ناوگان خودروهای تجاریِ ثبت‌شده در نهادهای واسط حقوقی (SPV) را آزمایش کنید. توکن‌های SPV خودرو را در کیف‌پول خود مینت نمایید، درآمد سفرهای تجاری و کسر ذخایر بیمه و استهلاک را شبیه‌سازی کنید و سود پایان دوره خود را از قرارداد هوشمند برداشت نمایید.">
+       Test fractional participation in commercial mobility vehicles held inside dedicated Special Purpose Vehicles (SPVs). Mint vehicle SPV tokens, simulate commercial trip revenue, account for insurance and depreciation reserves on-chain, and withdraw your period distribution.
+      </p>
+     </div>
+
+     <div class="mvp-bay-controls">
+      <div class="mvp-spec-grid">
+       <div class="mvp-spec-box">
+        <small data-en="ON-CHAIN FUNCTIONS" data-fa="توابع قرارداد">ON-CHAIN FUNCTIONS</small>
+        <strong class="mono">mintSPVShare() · claimSPV()</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="ASSET STRUCTURE" data-fa="ساختار دارایی">ASSET STRUCTURE</small>
+        <strong class="mono">Dedicated SPV · ERC-20</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="WALLET INTERACTION" data-fa="عملیات کیف‌پول">WALLET INTERACTION</small>
+        <strong data-en="Acquire Share & Claim Yield" data-fa="تهیه واحد خودرو و برداشت سود">Acquire Share & Claim Yield</strong>
+       </div>
+      </div>
+
+      <div class="mvp-bay-footer">
+       <div class="mvp-bay-Callout">
+        <button type="button" class="mvp-btn-preview" data-preview-bay="2">
+         <span data-en="▶ Ping State" data-fa="▶ تست وضعیت">▶ Ping State</span>
+        </button>
+        <span class="mono mvp-ping-output" id="ping-out-2">STATE: SPV_VAULT_SYNCHRONIZED</span>
+       </div>
+       <a class="btn mvp-launch-btn" href="mvp-vehicles.html">
+        <span data-en="Launch Vehicle RWA Simulator ↗" data-fa="ورود به شبیه‌ساز ماشین ↗">Launch Vehicle RWA Simulator ↗</span>
+       </a>
+      </div>
+     </div>
+    </div>
+   </article>
+
+   <!-- =========================================================
+        BAY 04: SMART ESCROW & NFC DELIVERY (قرارداد اسکرو)
+   ========================================================== -->
+   <article class="mvp-bay-card mvp-reveal" data-bay-category="escrow" id="bay-escrow">
+    <div class="mvp-bay-topstrip">
+     <div class="mvp-bay-id">
+      <span class="bay-num">BAY // 04</span>
+      <span class="bay-contract mono">CONTRACT: DeliveryEscrow.sol</span>
+     </div>
+     <div class="mvp-bay-badges">
+      <span class="mvp-pill"><i></i><span data-en="EIP-712 NFC PROOF OF DELIVERY" data-fa="اثبات تحویل با امضای EIP-712 و NFC">EIP-712 NFC PROOF OF DELIVERY</span></span>
+      <span class="mvp-pill mvp-pill--green"><i></i><span data-en="READY FOR WALLET TEST" data-fa="آماده تست با کیف‌پول">READY FOR WALLET TEST</span></span>
+     </div>
+    </div>
+
+    <!-- WIDE SIMULATION BOX: [ Compact Photo Left | Wide JS Animation Stage Right ] -->
+    <div class="mvp-sim-deck">
+     <div class="mvp-asset-thumb">
+      <img src="assets/escrow-delivery4.PNG" alt="Aervynx Autonomous DeliveryEscrow Smart Contract" loading="lazy"/>
+      <div class="mvp-bay-scanline"></div>
+      <div class="thumb-top"><span>ASSET #04</span></div>
+      <div class="thumb-bot"><span class="mono">SMART_ESCROW // EIP-712</span></div>
+     </div>
+
+     <div class="mvp-sim-viewport">
+      <canvas class="bay-sim-canvas" id="bay-canvas-3"></canvas>
+      <div class="sim-vp-head">
+       <span>SIMULATION MONITOR // ESCROW_NFC_HANDSHAKE</span>
+       <b><i class="dot-green"></i> LIVE TELEMETRY</b>
+      </div>
+      <div class="mvp-state-bar" data-state-group="3">
+       <span class="st-node active"><b>01</b> <small data-en="Lock Escrow" data-fa="قفل وجه در قرارداد">Lock Escrow</small></span>
+       <span class="st-node"><b>02</b> <small data-en="Cargo In-Transit" data-fa="ارسال مرسوله">Cargo In-Transit</small></span>
+       <span class="st-node"><b>03</b> <small data-en="NFC Tap Proof" data-fa="تپ کارت NFC">NFC Tap Proof</small></span>
+       <span class="st-node"><b>04</b> <small data-en="Auto Settlement" data-fa="آزادسازی آنی وجه">Auto Settlement</small></span>
+      </div>
+     </div>
+    </div>
+
+    <!-- BOTTOM DETAILS & LAUNCH ROW -->
+    <div class="mvp-bay-body">
+     <div class="mvp-bay-info">
+      <span class="mvp-bay-kicker" data-en="CONDITIONAL SETTLEMENT & HARDWARE PROOF" data-fa="تسویه مشروط و گواهی تحویل سخت‌افزاری">CONDITIONAL SETTLEMENT & HARDWARE PROOF</span>
+      <h3 data-en="Autonomous DeliveryEscrow & Physical NFC Handshake Simulator"
+          data-fa="شبیه‌ساز قرارداد هوشمند اسکرو (DeliveryEscrow) و تایید NFC">
+       Autonomous DeliveryEscrow & Physical NFC Handshake Simulator
+      </h3>
+      <p data-en="Test trustless commercial settlement where buyer funds remain locked inside DeliveryEscrow.sol until physical handover is cryptographically proven. Lock order funds from your wallet, simulate cargo arrival, sign the EIP-712 NFC tap attestation, and watch the contract autonomously pay the merchant."
+         data-fa="تسویه تجاری بدون نیاز به اعتماد را تجربه کنید؛ جایی که وجه خریدار تا لحظه اثبات رمزنگاری‌شده تحویل کالا در قرارداد DeliveryEscrow.sol قفل می‌ماند. مبلغ سفارش را با کیف‌پول خود قفل کنید، رسیدن بسته و تپ کارت NFC را با امضای EIP-712 شبیه‌سازی نمایید و واریز خودکار وجه به فروشنده را ببینید.">
+       Test trustless commercial settlement where buyer funds remain locked inside DeliveryEscrow.sol until physical handover is cryptographically proven. Lock order funds from your wallet, simulate cargo arrival, sign the EIP-712 NFC tap attestation, and watch the contract autonomously pay the merchant.
+      </p>
+     </div>
+
+     <div class="mvp-bay-controls">
+      <div class="mvp-spec-grid">
+       <div class="mvp-spec-box">
+        <small data-en="ON-CHAIN FUNCTIONS" data-fa="توابع قرارداد">ON-CHAIN FUNCTIONS</small>
+        <strong class="mono">lockEscrow() · confirmNFC()</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="CRYPTOGRAPHIC PROOF" data-fa="مدرک رمزنگاری">CRYPTOGRAPHIC PROOF</small>
+        <strong class="mono">EIP-712 Typed Signature</strong>
+       </div>
+       <div class="mvp-spec-box">
+        <small data-en="WALLET INTERACTION" data-fa="عملیات کیف‌پول">WALLET INTERACTION</small>
+        <strong data-en="Lock Funds & Sign Receipt" data-fa="قفل وجه، امضای رسید و تسویه">Lock Funds & Sign Receipt</strong>
+       </div>
+      </div>
+
+      <div class="mvp-bay-footer">
+       <div class="mvp-bay-Callout">
+        <button type="button" class="mvp-btn-preview" data-preview-bay="3">
+         <span data-en="▶ Ping State" data-fa="▶ تست وضعیت">▶ Ping State</span>
+        </button>
+        <span class="mono mvp-ping-output" id="ping-out-3">STATE: AWAITING_ORDER_LOCK</span>
+       </div>
+       <a class="btn mvp-launch-btn" href="mvp-escrow.html">
+        <span data-en="Launch Escrow Simulator ↗" data-fa="ورود به شبیه‌ساز قرارداد اسکرو ↗">Launch Escrow Simulator ↗</span>
+       </a>
+      </div>
+     </div>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- ================================================
+     SECTION 03: 4-STEP ON-CHAIN TEST EXECUTION PIPELINE (REDESIGNED)
+================================================= -->
+<section class="mvp-section" id="mvp-pipeline" style="border-bottom:0; padding-bottom: 50px;">
+ <div class="wrap">
+  <div class="mvp-sec-head mvp-reveal">
+   <div>
+    <span class="eyebrow" data-en="02 / HOW THE SANDBOX WORKS" data-fa="۰۲ / نحوه کارکرد آزمایشگاه MVP">02 / HOW THE SANDBOX WORKS</span>
+    <h2 data-en="From Wallet Connection to<br><em>Verified State Transition.</em>"
+        data-fa="از اتصال کیف‌پول تا<br><em>تایید تغییر وضعیت روی زنجیره.</em>">
+     From Wallet Connection to<br/><em>Verified State Transition.</em>
+    </h2>
+   </div>
+  </div>
+
+  <div class="mvp-pipe-grid mvp-reveal">
+   
+   <!-- Step 01 -->
+   <div class="mvp-pipe-step" data-step="01">
+    <div class="pipe-step-top">
+     <div class="pipe-icon-box">
+      <svg viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l12-3v3"/><circle cx="16" cy="13" r="1.5" fill="currentColor"/></svg>
+     </div>
+     <span class="p-num"><i></i> STEP 01 · AUTH</span>
+    </div>
+    <h4 data-en="Connect Web3 Wallet" data-fa="۱. اتصال کیف‌پول Web3">Connect Web3 Wallet</h4>
+    <p data-en="Connect MetaMask, Rainbow, or any WalletConnect-compatible wallet via the header button, or use the built-in sandbox test account."
+       data-fa="کیف‌پول خود را از طریق دکمه بالای صفحه متصل کنید یا از حساب آزمایشی داخلی سندباکس برای اجرای سریع استفاده نمایید.">
+     Connect MetaMask, Rainbow, or any WalletConnect-compatible wallet via the header button, or use the built-in sandbox test account.
+    </p>
+   </div>
+
+   <!-- Step 02 -->
+   <div class="mvp-pipe-step" data-step="02">
+    <div class="pipe-step-top">
+     <div class="pipe-icon-box">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+     </div>
+     <span class="p-num"><i></i> STEP 02 · SELECT BAY</span>
+    </div>
+    <h4 data-en="Enter a Product Bay" data-fa="۲. انتخاب محصول شبیه‌ساز">Enter a Product Bay</h4>
+    <p data-en="Choose Flight NFT, Drone RWA, Vehicle RWA, or Smart Escrow above to open its dedicated contract interface and parameters."
+       data-fa="یکی از ۴ ماژول ان‌اف‌تی هواپیما، پهپاد، ماشین یا قرارداد اسکرو را انتخاب کنید تا وارد پنل اختصاصی قرارداد هوشمند آن شوید.">
+     Choose Flight NFT, Drone RWA, Vehicle RWA, or Smart Escrow above to open its dedicated contract interface and parameters.
+    </p>
+   </div>
+
+   <!-- Step 03 -->
+   <div class="mvp-pipe-step" data-step="03">
+    <div class="pipe-step-top">
+     <div class="pipe-icon-box">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+     </div>
+     <span class="p-num"><i></i> STEP 03 · EXECUTE</span>
+    </div>
+    <h4 data-en="Sign & Trigger Contract" data-fa="۳. امضا و اجرای تابع قرارداد">Sign & Trigger Contract</h4>
+    <p data-en="Execute functions like minting a flight seat NFT, claiming 50/50 fleet yield, or signing an EIP-712 NFC delivery receipt."
+       data-fa="توابعی مانند مینت بلیت پرواز NFT، برداشت سود ناوگان پهپاد و خودرو یا امضای تحویل بسته در قرارداد اسکرو را اجرا نمایید.">
+     Execute functions like minting a flight seat NFT, claiming 50/50 fleet yield, or signing an EIP-712 NFC delivery receipt.
+    </p>
+   </div>
+
+   <!-- Step 04 -->
+   <div class="mvp-pipe-step" data-step="04">
+    <div class="pipe-step-top">
+     <div class="pipe-icon-box">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+     </div>
+     <span class="p-num"><i></i> STEP 04 · VERIFY</span>
+    </div>
+    <h4 data-en="Inspect On-Chain Receipt" data-fa="۴. بررسی رسید و تغییر موجودی">Inspect On-Chain Receipt</h4>
+    <p data-en="Verify the resulting transaction hash, event logs, and updated token/NFT balances in the real-time telemetry console."
+       data-fa="هش تراکنش، لاگ رویدادهای قرارداد و بروزرسانی موجودی توکن یا NFT را به صورت زنده در کنسول بررسی کنید.">
+     Verify the resulting transaction hash, event logs, and updated token/NFT balances in the real-time telemetry console.
+    </p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- ================================================
+     SECTION 04: BOTTOM NAVIGATION BAR (SITE STANDARD)
+================================================= -->
+<section class="wrap sec" style="padding-bottom: 96px;">
+ <div class="p-next-bar mvp-reveal">
+  <div>
+   <span class="eyebrow" style="margin-bottom: 6px;" data-en="AERVYNX ECOSYSTEM" data-fa="اکوسیستم AERVYNX">AERVYNX ECOSYSTEM</span>
+   <h3 style="font-size: 26px; margin: 0;" data-en="Return to Main Architecture or Explore Products" data-fa="بازگشت به صفحه اصلی یا بررسی محصولات">Return to Main Architecture or Explore Products</h3>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+   <a class="btn btn--ghost" href="index.html#mvp" data-en="← Back to Home" data-fa="→ بازگشت به خانه">← Back to Home</a>
+   <a class="btn" href="index.html#products">
+    <span data-en="All Ecosystem Products" data-fa="همه محصولات اکوسیستم">All Ecosystem Products</span>
+    <svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+   </a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- ================================================
+     FOOTER (SHARED WEB3 SIGNATURE)
+================================================= -->
+<footer class="foot" id="footer">
+ <div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:24px;padding:36px 0">
+  <div class="mh-signature-box" title="Engineering & UI/UX">
+   <i class="mh-sig-dot"></i>
+   <span class="mh-sig-text">
+    <span data-en="Designed & Engineered by" data-fa="طراحی و توسعه توسط">Designed & Engineered by</span>
+    <b data-en="Mohammad Hossein Ghiasvand" data-fa="محمد حسین غیاثوند">Mohammad Hossein Ghiasvand</b>
+   </span>
+  </div>
+  <div class="foot__bot" style="margin-top:0;border-top:0;text-align:center;width:100%">
+   <span style="font-size:10.5px;color:var(--color-text-muted);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase">
+    © <span id="yr">2026</span> <span data-en="AERVYNX PROTOCOL · INTERACTIVE MVP SANDBOX." data-fa="پروتکل AERVYNX · محیط تعاملی تست MVP.">AERVYNX PROTOCOL · INTERACTIVE MVP SANDBOX.</span>
+   </span>
+  </div>
+ </div>
+</footer>
+
+<!-- =====================================================================
+     STEP 3: FULL INTERACTIVE JAVASCRIPT & 5 LIVE CANVAS ENGINES
+===================================================================== -->
+<script id="mvp-script">
+(function () {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // =========================================================================
+  // 1. BILINGUAL CONTROLLER (EN <-> FA) & MOBILE MENU
+  // =========================================================================
+  let currentLang = "en";
+
+  function applyLanguage(lang) {
+    currentLang = lang === "fa" ? "fa" : "en";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+
+    try {
+      localStorage.setItem("aervynx-lang", currentLang);
+    } catch (_) {}
+
+    $$("[data-en][data-fa]").forEach(el => {
+      const val = el.getAttribute(currentLang === "fa" ? "data-fa" : "data-en");
+      if (val !== null) {
+        if (val.includes("<") && val.includes(">")) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      }
+    });
+
+    const langBtn = $("#lang-switch");
+    if (langBtn) {
+      $$(".lang-code", langBtn).forEach(code => {
+        code.classList.toggle("active", code.getAttribute("data-target") === currentLang);
+      });
+    }
+  }
+
+  const langSwitchBtn = $("#lang-switch");
+  if (langSwitchBtn) {
+    langSwitchBtn.addEventListener("click", e => {
+      e.preventDefault();
+      applyLanguage(currentLang === "en" ? "fa" : "en");
+    });
+  }
+
+  // Mobile Burger Menu
+  const hd = $("#nav");
+  const burger = $("#burger");
+  const menu = $("#menu");
+  if (hd && burger && menu) {
+    const toggleMenu = open => {
+      hd.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("lock", open);
+    };
+    burger.addEventListener("click", () => toggleMenu(!hd.classList.contains("open")));
+    menu.addEventListener("click", e => {
+      if (e.target.closest("a")) toggleMenu(false);
+    });
+  }
+
+  try {
+    const saved = localStorage.getItem("aervynx-lang");
+    if (saved === "fa" || saved === "en") applyLanguage(saved);
+  } catch (_) {}
+
+  // =========================================================================
+  // 2. LIVE CONTRACT CONSOLE LOGGER & BLOCK COUNTER
+  // =========================================================================
+  let currentBlock = 505892;
+  const blockEl = $("#mvp-block-counter");
+  const consoleEl = $("#mvp-console-log");
+  const rpcEl = $("#mvp-rpc-latency");
+
+  function pushConsoleLog(tag, tagClass, message) {
+    if (!consoleEl) return;
+    const now = new Date();
+    const ts =
+      String(now.getMinutes()).padStart(2, "0") +
+      ":" +
+      String(now.getSeconds()).padStart(2, "0") +
+      "." +
+      String(Math.floor(now.getMilliseconds() / 10)).padStart(2, "0");
+
+    const line = document.createElement("div");
+    line.className = "log-line";
+    line.innerHTML = `<span class="t">[${ts}]</span> <span class="${tagClass}">${tag}</span> ${message}`;
+    consoleEl.appendChild(line);
+
+    while (consoleEl.children.length > 16) {
+      consoleEl.removeChild(consoleEl.firstChild);
+    }
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+
+  setInterval(() => {
+    currentBlock += 1;
+    if (blockEl) {
+      blockEl.textContent = "BLOCK #" + currentBlock.toLocaleString("en-US");
+    }
+    if (rpcEl && Math.random() > 0.5) {
+      const ms = 11 + Math.floor(Math.random() * 7);
+      rpcEl.textContent = `RPC: ${ms}ms · SYNCED`;
+    }
+  }, 3200);
+
+  // =========================================================================
+  // 3. SHARED BAY STATE MACHINE (4 BAYS x 4 STEPS)
+  // =========================================================================
+  const bayStates = [0, 0, 0, 0];
+  const bayPulseEnergy = [0, 0, 0, 0];
+  let activeHeroTarget = 0;
+
+  const BAY_META = [
+    {
+      name: "AviationTicketNFT.sol",
+      pingLogs: [
+        "STATE: ROUTE_IKA_DXB_LOCKED · SEAT_04A",
+        "STATE: BNPL_TIER_ELIGIBLE (4x 0% APR)",
+        "STATE: ERC721_TICKET_MINTED #8841",
+        "STATE: BOARDING_GATE_VERIFIED_OK"
+      ],
+      consoleMsg: "AviationTicketNFT.mintSeat(IKA_DXB, seat04A) -> Token #8841 minted."
+    },
+    {
+      name: "DroneFleetRWA.sol",
+      pingLogs: [
+        "STATE: RWA_UNIT_MINTED · SHARE: 2.40%",
+        "STATE: SORTIE_REVENUE_LOGGED (+$1,420)",
+        "STATE: WATERFALL_50_50_SPLIT_LOCKED",
+        "STATE: HOLDER_YIELD_CLAIMED (+142.5 USDT)"
+      ],
+      consoleMsg: "DroneFleetRWA.claimYield(period_12) -> 50% Holder Pool settled."
+    },
+    {
+      name: "VehicleSPVPool.sol",
+      pingLogs: [
+        "STATE: SPV_ENTITY_VHC505_JOINED",
+        "STATE: COMMERCIAL_MILEAGE_VERIFIED",
+        "STATE: INSURANCE_RESERVE_DEDUCTED (18%)",
+        "STATE: SPV_DIVIDEND_CLAIMED_TO_WALLET"
+      ],
+      consoleMsg: "VehicleSPVPool.distributeSPV(VHC_505) -> Net rental yield transferred."
+    },
+    {
+      name: "DeliveryEscrow.sol",
+      pingLogs: [
+        "STATE: ESCROW_LOCKED (450 DOTO)",
+        "STATE: DRONE_CARGO_IN_TRANSIT_GPS",
+        "STATE: NFC_EAL6_EIP712_SIG_VALID",
+        "STATE: MERCHANT_AUTONOMOUS_PAYOUT_DONE"
+      ],
+      consoleMsg: "DeliveryEscrow.confirmNFC(order_8841, sigEIP712) -> Instant payout released."
+    }
+  ];
+
+  function setBayStep(bayIndex, stepIndex, manualTrigger) {
+    const s = ((stepIndex % 4) + 4) % 4;
+    bayStates[bayIndex] = s;
+    bayPulseEnergy[bayIndex] = 1.0;
+
+    const bar = $(`.mvp-state-bar[data-state-group="${bayIndex}"]`);
+    if (bar) {
+      $$(".st-node", bar).forEach((node, idx) => {
+        node.classList.toggle("active", idx === s);
+      });
+    }
+
+    const outEl = $(`#ping-out-${bayIndex}`);
+    if (outEl && BAY_META[bayIndex]) {
+      outEl.textContent = BAY_META[bayIndex].pingLogs[s];
+    }
+
+    if (manualTrigger && BAY_META[bayIndex]) {
+      activeHeroTarget = bayIndex;
+      $$("#mvp-node-dock .mvp-node-pill").forEach((pill, idx) => {
+        pill.classList.toggle("active", idx === bayIndex);
+      });
+      const txHash = "0x" + Math.random().toString(16).substring(2, 10) + "..." + Math.random().toString(16).substring(2, 6);
+      pushConsoleLog("EXEC_OK", "c-gr", `${BAY_META[bayIndex].consoleMsg} [${txHash}]`);
+    }
+  }
+
+  $$(".mvp-state-bar").forEach(bar => {
+    const bayIdx = parseInt(bar.getAttribute("data-state-group"), 10) || 0;
+    $$(".st-node", bar).forEach((node, stepIdx) => {
+      node.style.cursor = "pointer";
+      node.addEventListener("click", () => {
+        setBayStep(bayIdx, stepIdx, true);
+      });
+    });
+  });
+
+  $$(".mvp-btn-preview").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const bayIdx = parseInt(btn.getAttribute("data-preview-bay"), 10) || 0;
+      setBayStep(bayIdx, bayStates[bayIdx] + 1, true);
+    });
+  });
+
+  let autoStepCounter = 0;
+  setInterval(() => {
+    autoStepCounter = (autoStepCounter + 1) % 4;
+    for (let i = 0; i < 4; i++) {
+      setBayStep(i, (autoStepCounter + i) % 4, false);
+    }
+  }, 2800);
+
+  $$("#mvp-bay-filters .mvp-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-bay-filter");
+      $$("#mvp-bay-filters .mvp-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      $$("#mvp-bays-stack .mvp-bay-card").forEach(card => {
+        const cat = card.getAttribute("data-bay-category");
+        card.hidden = !(filter === "all" || cat === filter);
+      });
+    });
+  });
+
+  // =========================================================================
+  // 4. HERO CANVAS ENGINE: CIRCULAR CORE + 4 CLICKABLE SATELLITE NODES
+  // =========================================================================
+  function initHeroCanvas() {
+    const canvas = $("#mvp-hero-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 560;
+      H = canvas.clientHeight || 350;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const NODES = [
+      { id: 0, label: "FLIGHT NFT", sub: "ERC-721 · BNPL", rx: -0.32, ry: -0.25, color: "#0096FF", px: 0, py: 0, bw: 122, bh: 46 },
+      { id: 1, label: "DRONE RWA", sub: "50/50 YIELD", rx: 0.32, ry: -0.25, color: "#EC5800", px: 0, py: 0, bw: 122, bh: 46 },
+      { id: 2, label: "VEHICLE SPV", sub: "MOBILITY POOL", rx: -0.32, ry: 0.16, color: "#27D17F", px: 0, py: 0, bw: 122, bh: 46 },
+      { id: 3, label: "SMART ESCROW", sub: "EIP-712 · NFC", rx: 0.32, ry: 0.16, color: "#FF7A24", px: 0, py: 0, bw: 122, bh: 46 }
+    ];
+
+    let hoveredNodeIdx = -1;
+    const packets = [];
+
+    function spawnPacket(targetIdx, burst) {
+      const count = burst ? 7 : 1;
+      for (let i = 0; i < count; i++) {
+        const idx = targetIdx !== undefined ? targetIdx : Math.floor(Math.random() * 4);
+        packets.push({
+          nodeIdx: idx,
+          t: Math.random() * 0.15,
+          speed: 0.013 + Math.random() * 0.014,
+          inbound: Math.random() > 0.45,
+          color: NODES[idx].color,
+          size: burst ? 3.8 : 2.6
+        });
+      }
+    }
+
+    for (let i = 0; i < 16; i++) spawnPacket(i % 4, false);
+
+    function selectHeroNode(idx) {
+      activeHeroTarget = idx;
+      $$("#mvp-node-dock .mvp-node-pill").forEach((p, i) => p.classList.toggle("active", i === idx));
+      spawnPacket(idx, true);
+      setBayStep(idx, bayStates[idx] + 1, false);
+      pushConsoleLog("ROUTER_505", "c-or", `Routing high-priority UserOp to ${BAY_META[idx].name}`);
+    }
+
+    // Make the 4 Canvas Satellite Boxes Clickable & Hoverable!
+    function getHoveredNode(mx, my, cx, cy) {
+      for (let i = 0; i < NODES.length; i++) {
+        const n = NODES[i];
+        if (
+          mx >= n.px - n.bw / 2 &&
+          mx <= n.px + n.bw / 2 &&
+          my >= n.py - n.bh / 2 &&
+          my <= n.py + n.bh / 2
+        ) {
+          return i;
+        }
+      }
+      // Also allow clicking the central circular core to ping all 4
+      if (Math.hypot(mx - cx, my - cy) <= 46) {
+        return 99;
+      }
+      return -1;
+    }
+
+    canvas.addEventListener("mousemove", e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const hit = getHoveredNode(mx, my, W * 0.5, H * 0.41);
+      hoveredNodeIdx = hit;
+      canvas.style.cursor = hit !== -1 ? "pointer" : "default";
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      hoveredNodeIdx = -1;
+      canvas.style.cursor = "default";
+    });
+
+    canvas.addEventListener("click", e => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const hit = getHoveredNode(mx, my, W * 0.5, H * 0.41);
+      if (hit >= 0 && hit < 4) {
+        selectHeroNode(hit);
+      } else if (hit === 99) {
+        for (let i = 0; i < 4; i++) spawnPacket(i, true);
+        pushConsoleLog("CORE_505", "c-bl", "Broadcasted state sync pulse across all 4 MVP contracts.");
+      }
+    });
+
+    // Dock pill clicks
+    $$("#mvp-node-dock .mvp-node-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const idx = parseInt(pill.getAttribute("data-target-bay"), 10) || 0;
+        selectHeroNode(idx);
+      });
+    });
+
+    // Ping RPC button
+    const pingRpcBtn = $("#btn-ping-rpc");
+    if (pingRpcBtn) {
+      pingRpcBtn.addEventListener("click", () => {
+        for (let i = 0; i < 4; i++) spawnPacket(i, true);
+        currentBlock += 1;
+        if (blockEl) blockEl.textContent = "BLOCK #" + currentBlock.toLocaleString("en-US");
+        if (rpcEl) rpcEl.textContent = "RPC: 9ms · VERIFIED";
+        pushConsoleLog("RPC_PING", "c-bl", `All 4 MVP contracts responded on Chain ID 505 in 9ms.`);
+      });
+    }
+
+    let time = 0;
+
+    function renderHero() {
+      time += 0.022;
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W * 0.5;
+      const cy = H * 0.41;
+
+      if (Math.random() < 0.18 && packets.length < 36) {
+        spawnPacket(activeHeroTarget, false);
+      }
+      if (Math.random() < 0.08 && packets.length < 36) {
+        spawnPacket(Math.floor(Math.random() * 4), false);
+      }
+
+      // Outer subtle radar rings around central circular EVM hub
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(236, 88, 0, 0.28)";
+      ctx.setLineDash([6, 10]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 82, time * 0.4, time * 0.4 + Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Draw curved conduits from Center Hub to 4 Contract Nodes
+      NODES.forEach((n, idx) => {
+        const nx = cx + n.rx * W;
+        const ny = cy + n.ry * H;
+        const ctrlX = (cx + nx) * 0.5;
+        const ctrlY = cy + (ny - cy) * 0.18;
+        const isFocused = idx === activeHeroTarget || idx === hoveredNodeIdx;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, nx, ny);
+        ctx.strokeStyle = isFocused ? "rgba(236, 88, 0, 0.62)" : "rgba(255, 255, 255, 0.14)";
+        ctx.lineWidth = isFocused ? 2.4 : 1.3;
+        ctx.stroke();
+        ctx.restore();
+
+        n.px = nx;
+        n.py = ny;
+        n.ctrlX = ctrlX;
+        n.ctrlY = ctrlY;
+      });
+
+      // Update & draw flowing transaction packets along Bezier curves
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          packets.splice(i, 1);
+          continue;
+        }
+        const n = NODES[p.nodeIdx];
+        const t = p.inbound ? 1 - p.t : p.t;
+        const inv = 1 - t;
+        const x = inv * inv * cx + 2 * inv * t * n.ctrlX + t * t * n.px;
+        const y = inv * inv * cy + 2 * inv * t * n.ctrlY + t * t * n.py;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw 4 Clickable Satellite Contract Nodes
+      NODES.forEach((n, idx) => {
+        const isFocused = idx === activeHeroTarget;
+        const isHovered = idx === hoveredNodeIdx;
+        const pulse = isFocused ? Math.sin(time * 4) * 3 : 0;
+
+        ctx.save();
+        ctx.translate(n.px, n.py);
+        if (isHovered) ctx.scale(1.04, 1.04);
+
+        const bw = n.bw, bh = n.bh;
+        ctx.fillStyle = isFocused || isHovered ? "rgba(14, 30, 48, 0.98)" : "rgba(5, 13, 22, 0.92)";
+        ctx.strokeStyle = isFocused || isHovered ? n.color : "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = isFocused || isHovered ? 2.0 : 1.1;
+        ctx.shadowColor = isFocused || isHovered ? n.color : "transparent";
+        ctx.shadowBlur = isFocused || isHovered ? 20 + pulse : 0;
+
+        ctx.beginPath();
+        ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 11);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Status LED
+        ctx.beginPath();
+        ctx.arc(-bw / 2 + 13, -5, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.fill();
+
+        // Node Title & Subtitle
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(n.label, -bw / 2 + 23, -2);
+
+        ctx.fillStyle = isHovered ? "#FFFFFF" : "#8FA6BA";
+        ctx.font = "500 8.5px 'JetBrains Mono', monospace";
+        ctx.fillText(n.sub, -bw / 2 + 23, 12);
+
+        ctx.restore();
+      });
+
+      // Draw Central CIRCULAR EVM / Wallet Router Core (Replaced Hexagon with Circle)
+      ctx.save();
+      const corePulse = 45 + Math.sin(time * 3) * 2.2;
+
+      // Outer glowing orange circle
+      ctx.shadowColor = "#EC5800";
+      ctx.shadowBlur = hoveredNodeIdx === 99 ? 34 : 24;
+      ctx.fillStyle = "#05101C";
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, corePulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Rotating cyber blue inner arc ring
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(0, 150, 255, 0.7)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 35, -time * 1.2, -time * 1.2 + Math.PI * 1.35);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 122, 36, 0.5)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 35, -time * 1.2 + Math.PI * 1.5, -time * 1.2 + Math.PI * 1.9);
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 10.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("DOTONE 505", cx, cy - 2);
+      ctx.fillStyle = "#FF944D";
+      ctx.font = "700 8.5px 'JetBrains Mono', monospace";
+      ctx.fillText("EVM ROUTER", cx, cy + 11);
+      ctx.restore();
+
+      requestAnimationFrame(renderHero);
+    }
+
+    requestAnimationFrame(renderHero);
+  }
+
+  // =========================================================================
+  // 5. BAY 01 CANVAS: AVIATION TICKET NFT (FIXED AIRCRAFT PATH & ICON)
+  // =========================================================================
+  function initBay0Aviation() {
+    const canvas = $("#bay-canvas-0");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 640;
+      H = canvas.clientHeight || 236;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let flightProgress = 0.15;
+    let time = 0;
+
+    function render() {
+      time += 0.025;
+      flightProgress = (flightProgress + 0.0036) % 1;
+      if (bayPulseEnergy[0] > 0) bayPulseEnergy[0] = Math.max(0, bayPulseEnergy[0] - 0.03);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const step = bayStates[0];
+      // Positioned cleanly in the middle-upper corridor so it never touches the bottom state bar
+      const x1 = W * 0.10, y1 = H * 0.54;
+      const x2 = W * 0.61, y2 = H * 0.54;
+      const ctrlX = (x1 + x2) * 0.5, ctrlY = H * 0.15;
+
+      // 1. Radar Sweep Circles at Origin (IKA) & Destination (DXB)
+      [
+        { x: x1, y: y1, code: "IKA · ORIGIN", col: "#EC5800" },
+        { x: x2, y: y2, code: "DXB · DEST", col: "#0096FF" }
+      ].forEach((apt, idx) => {
+        ctx.save();
+        ctx.strokeStyle = idx === 0 ? "rgba(236, 88, 0, 0.26)" : "rgba(0, 150, 255, 0.26)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(apt.x, apt.y, 18 + Math.sin(time * 2 + idx) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = apt.col;
+        ctx.beginPath();
+        ctx.arc(apt.x, apt.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#DCE8F4";
+        ctx.font = "700 9px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(apt.code, apt.x, apt.y + 16);
+        ctx.restore();
+      });
+
+      // 2. Full Geodesic Flight Arc (Dashed)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, x2, y2);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      ctx.setLineDash([5, 6]);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Exact De Casteljau subdivision for partial Bezier curve [0..t]
+      const t = flightProgress;
+      const inv = 1 - t;
+      const q0x = inv * x1 + t * ctrlX;
+      const q0y = inv * y1 + t * ctrlY;
+      const px = inv * inv * x1 + 2 * inv * t * ctrlX + t * t * x2;
+      const py = inv * inv * y1 + 2 * inv * t * ctrlY + t * t * y2;
+      const tx = 2 * inv * (ctrlX - x1) + 2 * t * (x2 - ctrlX);
+      const ty = 2 * inv * (ctrlY - y1) + 2 * t * (y2 - ctrlY);
+      const angle = Math.atan2(ty, tx);
+
+      // Glowing contrail behind plane (exact match to flight path)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(q0x, q0y, px, py);
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 2.6;
+      ctx.shadowColor = "#EC5800";
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Draw Realistic Top-Down Commercial Jetliner Icon along Curve
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(angle);
+      ctx.shadowColor = "#EC5800";
+      ctx.shadowBlur = 14 + bayPulseEnergy[0] * 16;
+
+      // Jetliner fuselage + swept wings + tailplane (With Rounded Nose!)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      
+      // Start just behind the nose on the top edge
+      ctx.moveTo(12, -1.8);
+      // Draw rounded nose using a quadratic curve to the bottom edge
+      ctx.quadraticCurveTo(16.5, 0, 12, 1.8);
+      
+      ctx.lineTo(7, 2.2);      // Forward cabin (bottom)
+      ctx.lineTo(-2, 13);      // Right wingtip
+      ctx.lineTo(-6, 13);
+      ctx.lineTo(-3, 2.2);     // Right wing root
+      ctx.lineTo(-11, 1.8);    // Rear fuselage (bottom)
+      ctx.lineTo(-15, 6.5);    // Right tailplane
+      ctx.lineTo(-17, 6.5);
+      ctx.lineTo(-14, 0);      // Tail exhaust
+      ctx.lineTo(-17, -6.5);
+      ctx.lineTo(-15, -6.5);   // Left tailplane
+      ctx.lineTo(-11, -1.8);
+      ctx.lineTo(-3, -2.2);    // Left wing root
+      ctx.lineTo(-6, -13);
+      ctx.lineTo(-2, -13);     // Left wingtip
+      ctx.lineTo(7, -2.2);     // Forward cabin (top)
+      ctx.closePath();
+      
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Right Panel: Live On-Chain Boarding Pass & 4-Part BNPL Equalizer
+      const rx = W * 0.70;
+      const ry = H * 0.18;
+      const rw = W * 0.26;
+      const rh = H * 0.48;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(5, 14, 24, 0.92)";
+      ctx.strokeStyle = step === 2 || step === 3 ? "#27D17F" : "rgba(236, 88, 0, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, rw, rh, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#FFB380";
+      ctx.font = "700 9px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("ERC-721 PASS // BNPL", rx + 12, ry + 18);
+
+      const labels = ["25%", "M1", "M2", "M3"];
+      const barW = (rw - 36) / 4;
+      for (let i = 0; i < 4; i++) {
+        const bx = rx + 12 + i * (barW + 4);
+        const maxH = rh - 46;
+        const fillRatio = 0.45 + 0.45 * Math.abs(Math.sin(time * 2 + i * 0.7));
+        const bh = maxH * fillRatio;
+        const by = ry + rh - 19 - bh;
+
+        ctx.fillStyle = i <= step ? "#EC5800" : "rgba(0, 150, 255, 0.35)";
+        ctx.beginPath();
+        ctx.roundRect(bx, by, barW, bh, 3);
+        ctx.fill();
+
+        ctx.fillStyle = "#9AA9B8";
+        ctx.font = "600 8px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(labels[i], bx + barW / 2, ry + rh - 6);
+      }
+      ctx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // =========================================================================
+  // 6. BAY 02 CANVAS: DRONE RWA + CIRCULAR SPINNING PROPELLER SOURCE HUB
+  // =========================================================================
+  function initBay1Drones() {
+    const canvas = $("#bay-canvas-1");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 640;
+      H = canvas.clientHeight || 236;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let time = 0;
+    let holderPoolUSD = 14820;
+    const particles = Array.from({ length: 18 }, (_, i) => ({
+      t: i / 18,
+      speed: 0.008 + (i % 3) * 0.003,
+      branch: i % 2
+    }));
+
+    function render() {
+      time += 0.035;
+      if (bayPulseEnergy[1] > 0) bayPulseEnergy[1] = Math.max(0, bayPulseEnergy[1] - 0.03);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Left Zone: Autonomous Flying Cargo Drone
+      const dx = W * 0.16 + Math.sin(time * 0.9) * 18;
+      const dy = H * 0.41 + Math.cos(time * 1.4) * 8;
+      const tilt = Math.cos(time * 0.9) * 0.10;
+
+      // Ground Scan Cone
+      ctx.save();
+      const grad = ctx.createLinearGradient(dx, dy, dx, H * 0.68);
+      grad.addColorStop(0, "rgba(0, 150, 255, 0.30)");
+      grad.addColorStop(1, "rgba(0, 150, 255, 0.0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(dx, dy + 8);
+      ctx.lineTo(dx - 34, H * 0.66);
+      ctx.lineTo(dx + 34, H * 0.66);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Quadcopter Drone Vector Body
+      ctx.save();
+      ctx.translate(dx, dy);
+      ctx.rotate(tilt);
+
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-26, -6); ctx.lineTo(26, -6);
+      ctx.moveTo(-18, -12); ctx.lineTo(18, -12);
+      ctx.stroke();
+
+      [-26, -18, 18, 26].forEach((rx, idx) => {
+        const ry = idx === 0 || idx === 3 ? -8 : -14;
+        const span = 9 * Math.cos(time * 14 + idx);
+        ctx.strokeStyle = "#0096FF";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(rx - span, ry);
+        ctx.lineTo(rx + span, ry);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = "#061220";
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(-9, 4, 18, 12, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0F1E32";
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -11);
+      ctx.lineTo(14, -4);
+      ctx.lineTo(9, 4);
+      ctx.lineTo(-9, 4);
+      ctx.lineTo(-14, -4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Center & Right Zone: Circular Propeller Hub -> 50/50 Splitter -> Output Pools
+      const inX = W * 0.38, splitX = W * 0.58, outX = W * 0.78;
+      const midY = H * 0.42, topY = H * 0.26, botY = H * 0.58;
+
+      // Wireless telemetry link from flying drone to Circular Propeller Hub
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 150, 255, 0.22)";
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(dx + 22, dy);
+      ctx.lineTo(inX - 26, midY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Conduit Pipes
+      ctx.save();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "rgba(0, 150, 255, 0.42)";
+      ctx.beginPath();
+      ctx.moveTo(inX + 24, midY);
+      ctx.lineTo(splitX, midY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(39, 209, 127, 0.48)";
+      ctx.beginPath();
+      ctx.moveTo(splitX, midY);
+      ctx.bezierCurveTo(splitX + 35, midY, splitX + 35, topY, outX, topY);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(236, 88, 0, 0.48)";
+      ctx.beginPath();
+      ctx.moveTo(splitX, midY);
+      ctx.bezierCurveTo(splitX + 35, midY, splitX + 35, botY, outX, botY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Revenue Particles Flowing from Circular Propeller Hub through 50/50 Splitter
+      particles.forEach(p => {
+        p.t += p.speed;
+        if (p.t >= 1) {
+          p.t = 0;
+          holderPoolUSD += 12;
+        }
+        let px, py, col;
+        if (p.t < 0.45) {
+          const u = p.t / 0.45;
+          px = (inX + 24) + (splitX - (inX + 24)) * u;
+          py = midY;
+          col = "#0096FF";
+        } else {
+          const u = (p.t - 0.45) / 0.55;
+          const targetY = p.branch === 0 ? topY : botY;
+          px = splitX + (outX - splitX) * u;
+          py = midY + (targetY - midY) * (u * u * (3 - 2 * u));
+          col = p.branch === 0 ? "#27D17F" : "#EC5800";
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // NEW: Circular Hub with Spinning 4-Blade Drone Propeller at `inX, midY`!
+      ctx.save();
+      ctx.translate(inX, midY);
+
+      // Outer glowing circular casing
+      ctx.shadowColor = "#0096FF";
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = "#040E1A";
+      ctx.strokeStyle = "#0096FF";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Inner dashed tech ring
+      ctx.strokeStyle = "rgba(236, 88, 0, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 19, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Spinning 4-Blade Drone Propeller inside the circle
+      ctx.save();
+      ctx.rotate(time * 4.2);
+      for (let b = 0; b < 4; b++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = b % 2 === 0 ? "#EC5800" : "#0096FF";
+        ctx.beginPath();
+        ctx.moveTo(0, -2);
+        ctx.quadraticCurveTo(9, -6, 16, -1.5);
+        ctx.quadraticCurveTo(9, 2.5, 0, 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Center rotor cap
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(0, 0, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Label under circular rotor hub
+      ctx.fillStyle = "#80D0FF";
+      ctx.font = "700 8px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("ROTOR NODE", 0, 35);
+      ctx.restore();
+
+      // Central 50/50 Splitter Hub Badge
+      ctx.save();
+      ctx.fillStyle = "#061322";
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(splitX - 34, midY - 14, 68, 28, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 9.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("50 / 50", splitX, midY + 3);
+
+      // Output Pool Boxes (Right)
+      ctx.fillStyle = "rgba(4, 18, 16, 0.92)";
+      ctx.strokeStyle = "#27D17F";
+      ctx.beginPath();
+      ctx.roundRect(outX, topY - 16, W * 0.19, 32, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#27D17F";
+      ctx.font = "700 8.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("50% HOLDERS", outX + 8, topY - 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("$" + holderPoolUSD.toLocaleString("en-US"), outX + 8, topY + 10);
+
+      ctx.fillStyle = "rgba(22, 11, 6, 0.92)";
+      ctx.strokeStyle = "#EC5800";
+      ctx.beginPath();
+      ctx.roundRect(outX, botY - 16, W * 0.19, 32, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FF944D";
+      ctx.fillText("50% OPERATOR", outX + 8, botY - 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("$" + holderPoolUSD.toLocaleString("en-US"), outX + 8, botY + 10);
+      ctx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // =========================================================================
+  // 7. BAY 03 CANVAS: SLEEK READY-MADE CAR ICON + LIVE SPINNING WHEELS (NO GREEN BOX)
+  // =========================================================================
+  function initBay2Vehicles() {
+    const canvas = $("#bay-canvas-2");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 640;
+      H = canvas.clientHeight || 236;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // Pre-built SVG Path2D for a sleek, modern automotive coupe/sedan profile
+    const carBodyPath = new Path2D(
+      "M -64 -10 L -60 -22 C -58 -25 -52 -27 -44 -28 L -24 -42 C -18 -46 -12 -47 10 -47 C 24 -47 32 -43 40 -31 L 58 -26 C 63 -24 66 -20 67 -14 L 67 -10 L 50 -10 A 14 14 0 0 0 22 -10 L -22 -10 A 14 14 0 0 0 -50 -10 Z"
+    );
+    const carWindowPath = new Path2D(
+      "M -38 -28 L -21 -40 C -16 -43 -10 -43 8 -43 C 20 -43 27 -40 34 -30 L -38 -28 Z"
+    );
+
+    let time = 0;
+    let mileage = 15159;
+
+    function render() {
+      time += 0.045;
+      mileage += 0.08;
+      if (bayPulseEnergy[2] > 0) bayPulseEnergy[2] = Math.max(0, bayPulseEnergy[2] - 0.03);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const roadY = H * 0.57;
+      const carX = W * 0.28;
+      const bounceY = Math.sin(time * 5) * 0.9; // Subtle suspension motion
+
+      // 1. Moving Highway Road Surface
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 150, 255, 0.32)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(18, roadY);
+      ctx.lineTo(W * 0.56, roadY);
+      ctx.stroke();
+
+      const dashOffset = (time * 75) % 40;
+      ctx.strokeStyle = "rgba(236, 88, 0, 0.62)";
+      ctx.lineWidth = 2;
+      for (let x = 28; x < W * 0.54; x += 40) {
+        const dx = x - dashOffset;
+        if (dx > 18) {
+          ctx.beginPath();
+          ctx.moveTo(dx, roadY + 7);
+          ctx.lineTo(dx + 18, roadY + 7);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 2. Sleek Automotive Vector Icon (No green box!)
+      ctx.save();
+      ctx.translate(carX, roadY + bounceY);
+
+      // Underglow on the road
+      const underGlow = ctx.createRadialGradient(0, -2, 4, 0, -2, 62);
+      underGlow.addColorStop(0, "rgba(236, 88, 0, 0.35)");
+      underGlow.addColorStop(1, "rgba(236, 88, 0, 0)");
+      ctx.fillStyle = underGlow;
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 62, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Car Main Body
+      ctx.fillStyle = "#0A1929";
+      ctx.strokeStyle = "#EC5800";
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = "#EC5800";
+      ctx.shadowBlur = 14 + bayPulseEnergy[2] * 14;
+      ctx.fill(carBodyPath);
+      ctx.stroke(carBodyPath);
+      ctx.shadowBlur = 0;
+
+      // Cabin Windows
+      ctx.fillStyle = "rgba(0, 150, 255, 0.22)";
+      ctx.strokeStyle = "rgba(128, 208, 255, 0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.fill(carWindowPath);
+      ctx.stroke(carWindowPath);
+
+      // B-Pillar divider on window
+      ctx.beginPath();
+      ctx.moveTo(2, -43);
+      ctx.lineTo(0, -29);
+      ctx.stroke();
+
+      // Front LED Headlight & Beam
+      ctx.fillStyle = "#80D0FF";
+      ctx.shadowColor = "#0096FF";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.roundRect(59, -22, 7, 4, 2);
+      ctx.fill();
+
+      // Rear LED Taillight
+      ctx.fillStyle = "#FF3D57";
+      ctx.shadowColor = "#FF3D57";
+      ctx.beginPath();
+      ctx.roundRect(-63, -21, 5, 4, 1.5);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.restore();
+
+      // 3. Live Spinning Multi-Spoke Wheels (Independent of body bounce)
+      [-36, 36].forEach(wx => {
+        ctx.save();
+        ctx.translate(carX + wx, roadY - 10);
+
+        // Tire outer ring
+        ctx.fillStyle = "#040A12";
+        ctx.strokeStyle = "#0096FF";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Rotating 5-spoke alloy rim
+        ctx.save();
+        ctx.rotate(time * 7.5);
+        ctx.strokeStyle = "#DCE8F4";
+        ctx.lineWidth = 1.5;
+        for (let s = 0; s < 5; s++) {
+          ctx.rotate((Math.PI * 2) / 5);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, 8.5);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Center hubcap in Aervynx Orange
+        ctx.fillStyle = "#EC5800";
+        ctx.beginPath();
+        ctx.arc(0, 0, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 4. Right Side: SPV Telemetry & On-Chain Dividend Distribution Panel
+      const px = W * 0.60;
+      const py = H * 0.18;
+      const pw = W * 0.36;
+      const ph = H * 0.48;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(4, 12, 20, 0.92)";
+      ctx.strokeStyle = "rgba(0, 150, 255, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(px, py, pw, ph, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#80D0FF";
+      ctx.font = "700 9px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("SPV ENTITY // #VHC-505-ALPHA", px + 14, py + 19);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 11px 'JetBrains Mono', monospace";
+      ctx.fillText(`ODO: ${Math.floor(mileage).toLocaleString("en-US")} KM`, px + 14, py + 40);
+
+      ctx.fillStyle = "#27D17F";
+      ctx.fillText("NET YIELD: +18.4% APY", px + 14, py + 58);
+
+      const barX = px + 14, barY = py + ph - 22, barW = pw - 28;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, 8, 4);
+      ctx.fill();
+
+      const activeW = barW * (0.55 + 0.35 * Math.sin(time * 1.2));
+      ctx.fillStyle = "#EC5800";
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, activeW, 8, 4);
+      ctx.fill();
+      ctx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // =========================================================================
+  // 8. BAY 04 CANVAS: DELIVERYESCROW.SOL & HARDWARE NFC HANDSHAKE
+  // =========================================================================
+  function initBay3Escrow() {
+    const canvas = $("#bay-canvas-3");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth || 640;
+      H = canvas.clientHeight || 236;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let time = 0;
+
+    function render() {
+      time += 0.03;
+      if (bayPulseEnergy[3] > 0) bayPulseEnergy[3] = Math.max(0, bayPulseEnergy[3] - 0.03);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const step = bayStates[3];
+      const y = H * 0.43;
+      const xBuyer = W * 0.16;
+      const xVault = W * 0.50;
+      const xMerch = W * 0.84;
+
+      ctx.save();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = step >= 0 ? "#EC5800" : "rgba(255,255,255,0.15)";
+      ctx.beginPath();
+      ctx.moveTo(xBuyer + 48, y);
+      ctx.lineTo(xVault - 54, y);
+      ctx.stroke();
+
+      ctx.strokeStyle = step === 3 ? "#27D17F" : "rgba(255,255,255,0.15)";
+      ctx.beginPath();
+      ctx.moveTo(xVault + 54, y);
+      ctx.lineTo(xMerch - 48, y);
+      ctx.stroke();
+      ctx.restore();
+
+      const packetX =
+        step < 2
+          ? xBuyer + 48 + ((xVault - 54 - (xBuyer + 48)) * ((time * 0.8) % 1))
+          : xVault + 54 + ((xMerch - 48 - (xVault + 54)) * ((time * 0.9) % 1));
+      const packetCol = step >= 2 ? "#27D17F" : "#EC5800";
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(packetX, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = packetCol;
+      ctx.shadowColor = packetCol;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.restore();
+
+      [
+        { x: xBuyer, title: "BUYER WALLET", sub: "450 DOTO LOCKED", col: "#EC5800" },
+        { x: xMerch, title: "MERCHANT POS", sub: step === 3 ? "PAID INSTANTLY" : "AWAITING PROOF", col: step === 3 ? "#27D17F" : "#0096FF" }
+      ].forEach(st => {
+        ctx.save();
+        ctx.fillStyle = "rgba(5, 13, 22, 0.92)";
+        ctx.strokeStyle = st.col;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(st.x - 48, y - 24, 96, 48, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 9px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(st.title, st.x, y - 4);
+        ctx.fillStyle = st.col;
+        ctx.font = "600 8px 'JetBrains Mono', monospace";
+        ctx.fillText(st.sub, st.x, y + 11);
+        ctx.restore();
+      });
+
+      ctx.save();
+      if (step >= 2 || bayPulseEnergy[3] > 0.1) {
+        for (let r = 1; r <= 3; r++) {
+          const rad = 32 + ((time * 28 + r * 18) % 48);
+          const alpha = Math.max(0, 1 - (rad - 32) / 48);
+          ctx.strokeStyle = `rgba(39, 209, 127, ${alpha * 0.65})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(xVault, y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = "#061524";
+      ctx.strokeStyle = step >= 2 ? "#27D17F" : "#EC5800";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = step >= 2 ? "#27D17F" : "#EC5800";
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.roundRect(xVault - 54, y - 28, 108, 56, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 9.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("ESCROW VAULT", xVault, y - 6);
+
+      ctx.fillStyle = step >= 2 ? "#27D17F" : "#FFB380";
+      ctx.font = "700 8.5px 'JetBrains Mono', monospace";
+      ctx.fillText(step >= 2 ? "EIP-712 VERIFIED ✓" : "NFC LOCK ACTIVE", xVault, y + 11);
+      ctx.restore();
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // Initialize all 5 Canvas Simulation Engines
+  initHeroCanvas();
+  initBay0Aviation();
+  initBay1Drones();
+  initBay2Vehicles();
+  initBay3Escrow();
+})();
+</script>
+</body>
+</html>
