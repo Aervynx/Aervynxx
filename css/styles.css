@@ -185,12 +185,34 @@ em{font-style:normal;color:var(--color-accent)}
 .card__vis>.i{width:56px;height:56px;stroke-width:1.1}
 .card__vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-premium)}
 .card:hover img,.card:focus-visible img{transform:translate(var(--px,0),var(--py,0)) scale(1.04)}
-.card__body{display:grid;gap:8px;padding:20px 22px 22px;flex:1;align-content:start}
+.card__body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
 .card small{font-size:13px;font-weight:600;color:var(--color-accent)}
 .card h3{font-size:22px;letter-spacing:-.02em}
-.card p{color:var(--color-text-secondary);font-size:14.5px}
-.card__go{display:flex;align-items:center;justify-content:space-between;padding-top:12px;font-size:14px;font-weight:600}
-.card__go .i{width:20px;height:20px;transition:transform var(--duration-normal) var(--ease-premium)}
+.card p{color:var(--color-text-secondary);font-size:14.5px;margin-bottom:14px}
+.card__go{
+  margin-top:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  width:50%;
+  min-height:42px;
+  padding:0 18px;
+  border-radius:99px;
+  background:linear-gradient(135deg, var(--color-accent) 0%, #c94700 100%);
+  border:1px solid rgba(255,155,90,.45);
+  color:#ffffff;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 6px 20px rgba(236,88,0,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform var(--duration-fast), box-shadow var(--duration-fast), filter var(--duration-fast);
+}
+.card__go .i{width:18px;height:18px;stroke:#ffffff;transition:transform var(--duration-normal) var(--ease-premium)}
+.card:hover .card__go,.card:focus-visible .card__go{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(236,88,0,.48), inset 0 1px 0 rgba(255,255,255,.35);
+  filter:brightness(1.06);
+}
 .card:hover .card__go .i,.card:focus-visible .card__go .i{transform:translateX(5px)}
 /* ---------- CARD ENTRANCE ANIMATION (product cards + technology modules) ---------- */
 @keyframes card-in{from{opacity:0;transform:translateY(64px) scale(.96)}}
@@ -1526,3 +1548,126 @@ em{font-style:normal;color:var(--color-accent)}
   .sky-stage { height: 400px; }
   .flight-rig { width: 120vw; }
 }
+
+/* =========================================================
+     ADVANCED WEB3 FOOTER SIGNATURE (M.H. GHIASVAND) - INLINE
+  ========================================================= */
+  .mh-signature-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 24px;
+    margin: 0 auto;
+    border-radius: 99px;
+    background: linear-gradient(160deg, rgba(6, 14, 24, 0.95), rgba(2, 7, 13, 0.98));
+    border: 1px solid rgba(236, 88, 0, 0.35);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(236, 88, 0, 0.12);
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap; /* جلوگیری از شکستن خط */
+  }
+
+  .mh-signature-box:hover {
+    border-color: rgba(236, 88, 0, 0.8);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), 0 0 35px rgba(236, 88, 0, 0.25);
+    transform: translateY(-4px);
+  }
+
+  .mh-signature-box::before {
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: -100%; 
+    width: 60%; 
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(236, 88, 0, 0.5), transparent);
+    transform: skewX(-25deg);
+    animation: mhLaserScan 4.5s ease-in-out infinite;
+  }
+
+  .mh-sig-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 12px var(--color-accent);
+    animation: mhPulseDot 1.8s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+
+  .mh-sig-text {
+    font-family: var(--mono, monospace);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #91A0AE;
+    text-transform: uppercase;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mh-sig-text b {
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(90deg, #FFFFFF, var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes mhLaserScan {
+    0%   { left: -100%; }
+    25%  { left: 200%; }
+    100% { left: 200%; }
+  }
+  @keyframes mhPulseDot {
+    0%   { transform: scale(0.85); opacity: 0.5; box-shadow: 0 0 8px rgba(236,88,0,0.4); }
+    100% { transform: scale(1.25); opacity: 1; box-shadow: 0 0 18px rgba(236,88,0,1); }
+  }
+
+  /* --- MVP DEMO SECTION STYLES --- */
+  #mvp-box {
+    background: radial-gradient(circle at 100% 0%, rgba(236, 88, 0, 0.14), transparent 65%), linear-gradient(145deg, #06101A, #02070D);
+    border-color: rgba(236, 88, 0, 0.35);
+  }
+  .mvp-canvas-wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 75%; /* Canvas expands widely towards the left text */
+    pointer-events: none; /* Let clicks pass through to text/buttons */
+    z-index: 1;
+  }
+  html[dir="rtl"] .mvp-canvas-wrap {
+    right: auto;
+    left: 0;
+  }
+  #mvp-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .mvp-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+  }
+  .mvp-btn {
+    background: linear-gradient(135deg, #F26812, #B83E00) !important;
+    border-color: rgba(236, 88, 0, 0.55) !important;
+    box-shadow: 0 12px 34px rgba(236, 88, 0, 0.32) !important;
+  }
+  .mvp-btn span {
+    color: #FFFFFF !important;
+    font-weight: 700;
+  }
+  .mvp-btn:hover {
+    box-shadow: 0 16px 42px rgba(236, 88, 0, 0.45) !important;
+  }

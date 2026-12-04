@@ -6,18 +6,21 @@
 <title>AERVYNX.ONE — Pitch Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#010B13;
+  --panel:#06101A;
+  --panel2:#0A1826;
   --o:#EC5800;
+  --o2:#FF7A24;
   --b:#0096FF;
   --r:#FF3D57;
   --gn:#27D17F;
-  --t:#fff;
-  --m:rgba(255,255,255,.65);
+  --t:#F5F7FA;
+  --m:rgba(255,255,255,.68);
   --g:rgba(255,255,255,.028);
-  --l:rgba(255,255,255,.1);
+  --l:rgba(255,255,255,.10);
   --ease:cubic-bezier(.22,1,.36,1);
   --font-en: Inter, "Segoe UI", system-ui, sans-serif;
   --font-fa: Vazirmatn, Tahoma, sans-serif;
@@ -33,18 +36,63 @@ html[dir="rtl"], html[dir="rtl"] body{
 html[dir="rtl"] .mono{font-family:"JetBrains Mono", var(--font-fa), monospace}
 i{font-style:normal}
 
-.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;background:var(--bg);transform:translate(-50%,-50%)}
-.bg{position:absolute;inset:0;background:radial-gradient(620px 420px at 88% 8%,rgba(236,88,0,.2),transparent 70%),radial-gradient(540px 440px at 4% 98%,rgba(0,150,255,.15),transparent 70%);animation:drift 20s ease-in-out infinite alternate;pointer-events:none}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--l) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/64px 64px;opacity:.3;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);pointer-events:none}
+/* =====================================================
+   MASTER STAGE & SITE-ALIGNED ATMOSPHERE
+===================================================== */
+.stage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:1280px;
+  height:720px;
+  overflow:hidden;
+  background:var(--bg);
+  transform:translate(-50%,-50%);
+}
+.bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(620px 420px at 88% 8%,rgba(236,88,0,.18),transparent 70%),
+    radial-gradient(540px 440px at 4% 98%,rgba(0,150,255,.14),transparent 70%);
+  animation:drift 20s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(var(--l) 1px,transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/64px 64px;
+  opacity:.28;
+  -webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);
+  mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);
+  pointer-events:none;
+}
 
-/* هدر بالا و دکمه تغییر زبان */
-.top{position:absolute;left:80px;right:80px;top:26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--m);z-index:100}
-.top-left{display:flex;align-items:center;gap:16px}
-.top b{color:var(--t);font-weight:600;letter-spacing:.08em;font-size:14px}
+/* =====================================================
+   TOP BAR WITH HOME BUTTON & LANGUAGE SWITCHER
+===================================================== */
+.top{
+  position:absolute;
+  left:80px;
+  right:80px;
+  top:26px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:var(--m);
+  z-index:100;
+}
+.top-left{display:flex;align-items:center;gap:14px}
+.top b{color:var(--t);font-weight:700;letter-spacing:.08em;font-size:14px}
 .top i,.mono i{color:var(--o)}
 
+.home-btn,
 .lang-btn{
-  background:rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.05);
   border:1px solid var(--l);
   color:var(--t);
   padding:5px 14px;
@@ -53,90 +101,281 @@ i{font-style:normal}
   display:inline-flex;
   align-items:center;
   gap:6px;
-  font-size:11px;
+  font:600 11px "JetBrains Mono", var(--font-fa), monospace;
+  text-decoration:none;
   transition:all .2s var(--ease);
   backdrop-filter:blur(8px);
 }
+.home-btn:hover,
 .lang-btn:hover{
   border-color:var(--o);
   background:rgba(236,88,0,0.15);
+  color:#fff;
   transform:translateY(-1px);
 }
+.home-btn svg{
+  width:13px;
+  height:13px;
+  stroke:var(--o);
+  fill:none;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+html[dir="rtl"] .home-btn svg{
+  transform:scaleX(-1);
+}
 
-/* نوار ناوبری پایین */
-.nav{position:absolute;left:80px;right:80px;bottom:26px;display:flex;align-items:center;gap:18px;z-index:100;font-size:12px;color:var(--m);direction:ltr}
-.bar{flex:1;height:2px;background:var(--l);border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;width:5.5%;background:linear-gradient(90deg,var(--o),var(--b));transition:width .6s var(--ease)}
-.nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--l);background:rgba(255,255,255,0.04);color:var(--t);cursor:pointer;transition:border-color .2s, background .2s;font-size:15px;display:grid;place-items:center}
-.nav button:hover,.nav button:focus-visible{border-color:var(--o);background:rgba(236,88,0,0.15);outline:0}
+/* =====================================================
+   BOTTOM NAVIGATION BAR
+===================================================== */
+.nav{
+  position:absolute;
+  left:80px;
+  right:80px;
+  bottom:26px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  z-index:100;
+  font-size:12px;
+  color:var(--m);
+  direction:ltr;
+}
+.bar{
+  flex:1;
+  height:2px;
+  background:var(--l);
+  border-radius:2px;
+  overflow:hidden;
+}
+.bar i{
+  display:block;
+  height:100%;
+  width:5.5%;
+  background:linear-gradient(90deg,var(--o),var(--b));
+  transition:width .6s var(--ease);
+}
+.nav button{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid var(--l);
+  background:rgba(255,255,255,0.04);
+  color:var(--t);
+  cursor:pointer;
+  transition:border-color .2s, background .2s;
+  font-size:15px;
+  display:grid;
+  place-items:center;
+}
+.nav button:hover,.nav button:focus-visible{
+  border-color:var(--o);
+  background:rgba(236,88,0,0.15);
+  outline:0;
+}
 
-/* اسلایدها و انیمیشن ورود */
-.sl{position:absolute;inset:0;padding:70px 80px 70px;display:grid;align-content:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(.985);transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .6s;z-index:10}
-.sl.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s;z-index:20}
-.a{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.on .a{opacity:1;transform:none;transition-delay:calc(var(--i, 0)*70ms + .1s)}
+/* =====================================================
+   SLIDES & SITE-THEMED GLASS CARDS
+===================================================== */
+.sl{
+  position:absolute;
+  inset:0;
+  padding:70px 80px 70px;
+  display:grid;
+  align-content:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(.985);
+  transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .6s;
+  z-index:10;
+}
+.sl.on{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:none;
+  transition-delay:0s;
+  z-index:20;
+}
+.a{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);
+}
+.on .a{
+  opacity:1;
+  transform:none;
+  transition-delay:calc(var(--i, 0)*70ms + .1s);
+}
 .g2{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+
 h1{font-size:112px;line-height:.92;font-weight:700;letter-spacing:-.055em}
-h1 i{color:var(--o)}
+h1 i{color:var(--o);text-shadow:0 0 36px rgba(236,88,0,.26)}
 h2{font-size:46px;line-height:1.14;font-weight:600;letter-spacing:-.03em;max-width:20ch}
 h2 span{color:var(--m)}
 .sub{color:var(--m);font-size:19px;max-width:38ch;margin-top:18px;line-height:1.6}
 .fine{margin-top:22px;font-size:12px;color:var(--m);opacity:.7;max-width:75ch}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chip{display:inline-block;padding:7px 14px;border:1px solid var(--l);border-radius:99px;font-size:12px;color:var(--m);background:var(--g)}
-.hot{border-color:var(--o);color:var(--t);box-shadow:0 0 24px rgba(236,88,0,.25)}
-.card{position:relative;overflow:hidden;padding:26px;border:1px solid var(--l);border-radius:22px;background:var(--g);backdrop-filter:blur(14px)}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 170px at 0 0,rgba(236,88,0,.14),transparent);pointer-events:none}
+
+.chip{
+  display:inline-block;
+  padding:7px 14px;
+  border:1px solid var(--l);
+  border-radius:99px;
+  font-size:12px;
+  color:var(--m);
+  background:rgba(7,19,30,0.72);
+  backdrop-filter:blur(8px);
+}
+.hot{
+  border-color:rgba(236,88,0,0.55);
+  background:rgba(236,88,0,0.12);
+  color:var(--t);
+  box-shadow:0 0 24px rgba(236,88,0,.24);
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  padding:26px;
+  border:1px solid rgba(255,255,255,0.11);
+  border-radius:22px;
+  background:
+    radial-gradient(300px 170px at 0 0,rgba(236,88,0,.12),transparent),
+    linear-gradient(160deg,rgba(10,22,35,0.92),rgba(3,9,16,0.96));
+  box-shadow:0 22px 50px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter:blur(14px);
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--o),var(--b),transparent);
+  opacity:.8;
+  pointer-events:none;
+}
 .card h3{font-size:22px;letter-spacing:-.02em;margin:14px 0 8px}
 .card p{color:var(--m);font-size:14.5px;line-height:1.6;position:relative}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
-.btn{display:inline-block;padding:15px 30px;border-radius:99px;background:var(--o);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 40px rgba(236,88,0,.4);transition:transform .2s}
+
+.btn{
+  display:inline-block;
+  padding:15px 30px;
+  border-radius:99px;
+  background:linear-gradient(135deg,#F26812,#B83E00);
+  border:1px solid rgba(236,88,0,.55);
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 10px 40px rgba(236,88,0,.38);
+  transition:transform .2s;
+}
 .btn:hover{transform:translateY(-2px)}
 
 html[dir="rtl"] h2, html[dir="rtl"] h1, html[dir="rtl"] .card h3{letter-spacing:0}
 html[dir="rtl"] .perks li{padding-left:0;padding-right:26px}
 html[dir="rtl"] .perks li::before{left:auto;right:0}
 
-/* =====================================================
-   SLIDE 1: FLOATING ANIMATED LOGO
-===================================================== */
-.hero-logo-wrap{
+/* Shared Ring helper (Used in Slide 9 behind the 3D Card) */
+.ring{
   position:absolute;
-  right:65px;
+  border:1px dashed rgba(236,88,0,.35);
+  border-radius:50%;
+  animation:spin 60s linear infinite;
+  pointer-events:none;
+}
+.r2{border-color:rgba(0,150,255,.25);animation-direction:reverse;animation-duration:90s}
+
+/* =====================================================
+   SLIDE 1: MINIMALIST BLACK "A"
+   1. Orange light orbits 100% around the border of "A"
+   2. Once the full lap completes, the entire "A" lights up brightly
+   3. Powers down to black and repeats the loop
+===================================================== */
+#slide-vision .minimal-a-stage{
+  position:absolute;
+  right:55px;
   top:50%;
-  width:440px;
-  height:440px;
+  width:470px;
+  height:470px;
   transform:translateY(-50%);
   display:grid;
   place-items:center;
   pointer-events:none;
+  z-index:1;
 }
-html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
-.ring{position:absolute;border:1px dashed rgba(236,88,0,.35);border-radius:50%;animation:spin 60s linear infinite;pointer-events:none}
-.r2{border-color:rgba(0,150,255,.25);animation-direction:reverse;animation-duration:90s}
-.floating-logo{
-  position:relative;
-  width:230px;
-  height:230px;
-  display:grid;
-  place-items:center;
-  animation:floatLogo 5.5s ease-in-out infinite;
-  filter:drop-shadow(0 25px 50px rgba(236,88,0,.38));
+html[dir="rtl"] #slide-vision .minimal-a-stage{
+  right:auto;
+  left:55px;
 }
-.floating-logo::before{
-  content:"";
-  position:absolute;
-  inset:-30px;
-  background:radial-gradient(circle, rgba(236,88,0,.28), rgba(0,150,255,.12) 55%, transparent 72%);
-  border-radius:50%;
-  filter:blur(16px);
-  z-index:-1;
-  animation:pulse 4s ease-in-out infinite;
-}
-.floating-logo svg, .floating-logo img{
+#slide-vision .minimal-a-svg{
   width:100%;
   height:100%;
-  object-fit:contain;
+  overflow:visible;
+  filter:drop-shadow(0 28px 55px rgba(0,0,0,0.92));
+}
+
+/* پرتو نوری که یک دور کامل ۳۶۰ درجه دور کادر A می‌چرخد */
+#slide-vision .a-orbit-beam{
+  fill:none;
+  stroke:url(#aOrangeBeam);
+  stroke-width:5.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:240 760;
+  filter:drop-shadow(0 0 10px #EC5800) drop-shadow(0 0 22px rgba(236,88,0,0.9));
+  animation:aFullOrbitLoop 5.2s linear infinite;
+}
+#slide-vision .a-orbit-beam-inner{
+  fill:none;
+  stroke:url(#aOrangeBeam);
+  stroke-width:3.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:260 740;
+  filter:drop-shadow(0 0 8px #EC5800);
+  animation:aFullOrbitLoop 5.2s linear infinite;
+}
+
+/* لایه روشن شدن کامل حرف A پس از اتمام یک دور کامل */
+#slide-vision .a-full-ignite{
+  opacity:0;
+  filter:drop-shadow(0 0 18px #EC5800) drop-shadow(0 0 42px rgba(236,88,0,0.95));
+  animation:aIgnitePulse 5.2s ease-in-out infinite;
+}
+
+@keyframes aFullOrbitLoop{
+  0%{
+    stroke-dashoffset:0;
+    opacity:1;
+  }
+  62%{
+    stroke-dashoffset:-1000; /* تکمیل دقیق یک دور کامل ۳۶۰ درجه بدون توقف */
+    opacity:1;
+  }
+  68%, 90%{
+    stroke-dashoffset:-1000; /* ثابت ماندن موقعیت بدون برگشت به عقب */
+    opacity:0;
+  }
+  100%{
+    stroke-dashoffset:-1000; /* شروع نرم دور بعدی از همان نقطه صفر */
+    opacity:1;
+  }
+}
+
+@keyframes aIgnitePulse{
+  0%, 58%{
+    opacity:0;
+  }
+  64%, 76%{
+    opacity:1; /* روشن شدن کامل حرف A پس از تکمیل دور */
+  }
+  92%, 100%{
+    opacity:0; /* خاموش شدن نرم پیش از شروع دور جدید */
+  }
 }
 
 /* =====================================================
@@ -152,7 +391,20 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
 }
 .col{display:grid;gap:18px;justify-items:center}
 .dim .chip{border-style:dashed;opacity:.6}
-.hub{position:relative;width:110px;height:110px;margin:auto;border-radius:50%;display:grid;place-items:center;font:700 44px Inter;border:1.5px solid var(--o);background:radial-gradient(circle,rgba(236,88,0,.38),transparent 70%);animation:pulse 3s ease-in-out infinite;color:#fff}
+.hub{
+  position:relative;
+  width:110px;
+  height:110px;
+  margin:auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:700 44px Inter;
+  border:1.5px solid var(--o);
+  background:radial-gradient(circle,rgba(236,88,0,.38),transparent 70%);
+  animation:pulse 3s ease-in-out infinite;
+  color:#fff;
+}
 .hub::before,.hub::after{content:"";position:absolute;top:50%;height:1.5px;width:72px}
 .hub::before{right:100%;background:repeating-linear-gradient(90deg,var(--l) 0 6px,transparent 6px 12px)}
 .hub::after{left:100%;background:linear-gradient(90deg,var(--o),transparent)}
@@ -166,9 +418,10 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   align-items:flex-start;
   gap:14px;
   padding:14px 18px;
-  border:1px solid var(--l);
+  border:1px solid rgba(255,255,255,0.11);
   border-radius:16px;
-  background:rgba(255,255,255,.022);
+  background:linear-gradient(155deg,rgba(10,22,35,0.88),rgba(4,10,18,0.95));
+  box-shadow:0 12px 28px rgba(0,0,0,0.4);
   backdrop-filter:blur(10px);
 }
 .static-dot{
@@ -185,11 +438,32 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
 .static-content span{display:block;color:var(--m);font-size:13.8px;line-height:1.55}
 
 /* =====================================================
-   SLIDE 3 & 4 ELEMENTS
+   SLIDE 3 & 4 ELEMENTS (ALIGNED 4-LAYER STACK)
 ===================================================== */
-.stk{height:480px;display:grid;place-items:center;perspective:1400px}
-.stack{position:relative;width:360px;height:360px;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-38deg)}
-.stack i{position:absolute;inset:0;border:1.5px solid var(--c);border-radius:22px;background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--c) 40%,transparent);transform:translateZ(calc(var(--z)*74px));transition:transform 1.4s var(--ease) .3s}
+.stk{
+  height:480px;
+  display:grid;
+  place-items:center;
+  perspective:1400px;
+  padding-top:155px; /* Brings the 4 layers down so they align with the 4 boxes on the left */
+}
+.stack{
+  position:relative;
+  width:320px;
+  height:320px;
+  transform-style:preserve-3d;
+  transform:rotateX(62deg) rotateZ(-38deg);
+}
+.stack i{
+  position:absolute;
+  inset:0;
+  border:1.8px solid var(--c);
+  border-radius:22px;
+  background:color-mix(in srgb,var(--c) 16%,rgba(6,16,28,0.75));
+  box-shadow:0 0 40px color-mix(in srgb,var(--c) 38%,transparent);
+  transform:translateZ(calc(var(--z)*64px));
+  transition:transform 1.4s var(--ease) .3s;
+}
 .sl:not(.on) .stack i{transform:translateZ(0)}
 
 .pipe{display:flex;align-items:center;gap:14px;margin-top:34px;font:500 13px "JetBrains Mono",monospace;color:var(--m)}
@@ -213,7 +487,7 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   gap:14px;
   padding:11px 16px;
   border-radius:14px;
-  background:rgba(255,255,255,.022);
+  background:linear-gradient(155deg,rgba(10,22,35,0.88),rgba(4,10,18,0.95));
   border:1px solid var(--l);
 }
 .step-num{
@@ -428,7 +702,7 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
 .bnpl-col span{font:600 10px "JetBrains Mono", monospace;color:var(--m)}
 
 /* =====================================================
-   SLIDE 7: LIVE ANIMATED ARCADE GAME ENGINE (PURE CSS)
+   SLIDE 7: LIVE ANIMATED ARCADE GAME ENGINE
 ===================================================== */
 .arc-wrap {
   position:relative; width:100%; height:370px;
@@ -440,7 +714,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   position:absolute; inset:-50%;
   background:radial-gradient(circle at 50% 100%, rgba(0,150,255,0.12), transparent 60%);
 }
-/* پس‌زمینه متحرک (شبکه و ستاره‌ها) */
 .arc-grid {
   position:absolute; inset:-50%;
   background:
@@ -459,7 +732,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
 }
 @keyframes arcScroll { to { transform:translateY(40px); } }
 
-/* حرکت سفینه بازیکن */
 .arc-player {
   position:absolute; bottom:15px; left:50%; width:90px; height:90px; margin-left:-45px;
   animation: pMove 2.5s ease-in-out infinite alternate;
@@ -470,7 +742,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   100% { transform:translateX(110px) rotate(10deg); }
 }
 
-/* لیزرهای آبی بازیکن */
 .arc-laser-p {
   position:absolute; width:4px; height:35px; background:#0096FF;
   box-shadow:0 0 15px #0096FF, 0 0 30px #0096FF; border-radius:4px;
@@ -483,7 +754,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   100% { transform:translateY(-380px); opacity:0; }
 }
 
-/* سفینه‌های دشمن */
 .arc-enemy {
   position:absolute; width:70px; height:70px; top:-80px;
   animation: eFly linear infinite; z-index:5;
@@ -496,7 +766,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   100% { transform:translateY(480px) scale(1.1); opacity:0; }
 }
 
-/* لیزرهای نارنجی دشمن */
 .arc-laser-e {
   position:absolute; width:4px; height:20px; background:#EC5800;
   box-shadow:0 0 15px #EC5800; border-radius:4px;
@@ -507,7 +776,6 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
   100% { transform:translateY(300px); opacity:0; }
 }
 
-/* پنل امتیازات */
 .arc-hud {
   position:absolute; top:18px; left:20px;
   background:rgba(1,11,19,0.7); backdrop-filter:blur(12px);
@@ -518,8 +786,9 @@ html[dir="rtl"] .hero-logo-wrap{right:auto;left:65px}
 html[dir="rtl"] .arc-hud { left:auto; right:20px; }
 .arc-hud span { display:block; font:600 12px "JetBrains Mono", monospace; color:var(--o); letter-spacing:0.1em; }
 .arc-hud b { display:block; font:700 32px "JetBrains Mono", monospace; color:#fff; line-height:1.2; text-shadow:0 0 20px rgba(255,255,255,0.4); }
+
 /* =====================================================
-   SLIDE 8: AIR TRAVEL ROUTE (1D ORANGE PLANE & RTL SWAP)
+   SLIDE 8: AIR TRAVEL ROUTE
 ===================================================== */
 .pass{display:grid;grid-template-columns:1.5fr 1fr;margin-top:38px;border:1px solid var(--l);border-radius:24px;background:var(--g);overflow:hidden}
 .route{
@@ -529,7 +798,7 @@ html[dir="rtl"] .arc-hud { left:auto; right:20px; }
   gap:20px;
   padding:40px;
   border-right:1px dashed var(--l);
-  direction:ltr; /* همیشه مبدأ در چپ (شروع پرواز) و مقصد در راست (فرود) قرار می‌گیرد */
+  direction:ltr;
 }
 html[dir="rtl"] .route{border-right:none;border-left:1px dashed var(--l)}
 .route b{font:600 15px "JetBrains Mono", var(--font-fa), monospace;color:var(--t);padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--l)}
@@ -539,174 +808,7 @@ html[dir="rtl"] .route{border-right:none;border-left:1px dashed var(--l)}
 .perks li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 12px var(--o)}
 
 /* =====================================================
-   SLIDE 14: WEBSITE TEAM GRID (SCALED DOWN 1-2 SIZES)
-===================================================== */
-/* =====================================================
-   SLIDE 14: ULTRA-PRO CYBERNETIC TEAM DOSSIER GRID
-===================================================== */
-.team-header-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  margin-bottom:18px;
-}
-.team-header-row h2{
-  font-size:40px;
-  line-height:1;
-  margin:0;
-}
-.team-sub-badge{
-  font:600 11px "JetBrains Mono", monospace;
-  color:var(--o);
-  background:rgba(236,88,0,0.1);
-  border:1px solid rgba(236,88,0,0.35);
-  padding:6px 14px;
-  border-radius:99px;
-  letter-spacing:0.08em;
-}
-.team-deck-grid{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:18px;
-}
-.team-deck-card{
-  position:relative;
-  border-radius:20px;
-  border:1px solid rgba(255,255,255,0.09);
-  background:linear-gradient(165deg, rgba(14,22,34,0.85) 0%, rgba(4,9,15,0.95) 100%);
-  backdrop-filter:blur(16px);
-  overflow:hidden;
-  transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
-  display:flex;
-  flex-direction:column;
-  box-shadow:0 14px 34px rgba(0,0,0,0.45);
-}
-.team-deck-card::before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:2px;
-  background:linear-gradient(90deg, transparent, var(--c, var(--o)), transparent);
-  opacity:0.75;
-  z-index:4;
-}
-.team-deck-card:hover{
-  transform:translateY(-5px);
-  border-color:color-mix(in srgb, var(--c, var(--o)) 65%, transparent);
-  box-shadow:0 20px 45px rgba(0,0,0,0.7), 0 0 28px color-mix(in srgb, var(--c, var(--o)) 22%, transparent);
-}
-
-/* قاب عکس بزرگ و سینمایی بالای هر کارت */
-.team-portrait{
-  position:relative;
-  width:100%;
-  height:118px;
-  background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c, var(--o)) 22%, #07101C), #03070D 85%);
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-}
-/* افکت شبکه سایبرنتیک در پس‌زمینه عکس */
-.team-portrait::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/20px 20px,
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/20px 20px;
-  pointer-events:none;
-}
-/* ذوب شدن نرم پایین عکس درون بدنه کارت */
-.team-portrait::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(to bottom, transparent 45%, rgba(5,10,16,0.98) 100%);
-  pointer-events:none;
-  z-index:2;
-}
-.team-portrait img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 18%; /* تمرکز دقیق روی چهره و سرشانه */
-  display:block;
-  position:relative;
-  z-index:1;
-  transition:transform .5s var(--ease), filter .5s var(--ease);
-  filter:contrast(1.06) saturate(1.08);
-}
-.team-deck-card:hover .team-portrait img{
-  transform:scale(1.07);
-}
-/* حروف اول اسم در صورتی که هنوز عکس آپلود نشده باشد */
-.team-portrait .initials{
-  font:700 28px "JetBrains Mono", monospace;
-  color:var(--c, var(--o));
-  letter-spacing:0.08em;
-  opacity:0.35;
-  text-shadow:0 0 20px var(--c, var(--o));
-}
-
-/* گوشه‌های هدف‌گیری HUD روی قاب عکس */
-.hud-corner{
-  position:absolute;
-  top:10px;left:12px;
-  width:8px;height:8px;
-  border-top:1.5px solid var(--c, var(--o));
-  border-left:1.5px solid var(--c, var(--o));
-  opacity:0.7;
-  z-index:3;
-}
-.hud-status{
-  position:absolute;
-  top:10px;right:12px;
-  width:7px;height:7px;
-  border-radius:50%;
-  background:var(--c, var(--o));
-  box-shadow:0 0 10px var(--c, var(--o));
-  z-index:3;
-}
-
-/* بخش متنی پایین کارت */
-.team-body{
-  position:relative;
-  z-index:3;
-  padding:4px 18px 15px;
-  margin-top:-10px;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-.team-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.team-meta b{
-  font-size:16px;
-  font-weight:700;
-  color:var(--t);
-  letter-spacing:-0.01em;
-}
-.team-role-pill{
-  font:600 10px "JetBrains Mono", var(--font-fa), monospace;
-  color:var(--c, var(--o));
-  background:color-mix(in srgb, var(--c, var(--o)) 12%, transparent);
-  border:1px solid color-mix(in srgb, var(--c, var(--o)) 35%, transparent);
-  padding:3px 9px;
-  border-radius:99px;
-}
-.team-body p{
-  font-size:12px;
-  line-height:1.5;
-  color:var(--m);
-  margin-top:2px;
-}
-/* =====================================================
-   SLIDE 17: ANIMATED ROADMAP (WEBSITE STYLE)
+   SLIDE 17: ANIMATED ROADMAP
 ===================================================== */
 .road-wrap{position:relative;margin-top:38px}
 .road-track{
@@ -751,15 +853,12 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
 
 @keyframes drift{to{transform:scale(1.12) translate(-1.5%,1.5%)}}
 @keyframes fly{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(-10px,-18px) rotate(1.2deg)}}
-@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-18px) rotate(2deg) scale(1.04)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{box-shadow:0 0 50px rgba(236,88,0,.5)}}
 @keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3);opacity:0}}
 @keyframes run{to{left:100%}}
 @keyframes tilt{to{transform:perspective(900px) rotateY(12deg) rotateX(-4deg)}}
 @keyframes shine{55%,100%{transform:translateX(120%)}}
-@keyframes bob{50%{transform:translateY(-18px)}}
-@keyframes ob{to{transform:translateX(-760px)}}
 @keyframes barPulse{0%{transform:scaleY(0.88);opacity:0.85}100%{transform:scaleY(1.04);opacity:1}}
 @keyframes roadSweep{0%{transform:scaleX(0.1);opacity:0.6}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0.1);opacity:0.6}}
 @keyframes nodePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25);box-shadow:0 0 22px var(--c, var(--o))}}
@@ -771,10 +870,14 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
 <div class="stage" id="stage">
 <div class="bg"></div>
 
-<!-- Header with Globe Toggle -->
+<!-- Header with Back to Home (index.html) & Globe Language Toggle -->
 <header class="top">
   <div class="top-left">
     <b>AERVYNX<i>.ONE</i></b>
+    <a href="index.html" class="home-btn" aria-label="Back to Home">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      <span data-en="Back to Home" data-fa="بازگشت به خانه">Back to Home</span>
+    </a>
     <button id="langToggle" type="button" class="lang-btn" aria-label="Toggle Language">
       🌐 <span id="langTxt">FA</span>
     </button>
@@ -782,370 +885,49 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
   <span id="lab">Vision</span>
 </header>
 
-<!-- ===== SLIDE 1 · VISION (QUANTUM REACTOR & 3D CYBERNETIC A ENGINE) ===== -->
-<style>
-  #slide-vision .reactor-stage {
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    width: 520px;
-    height: 520px;
-    transform: translateY(-50%);
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    z-index: 1;
-  }
-  html[dir="rtl"] #slide-vision .reactor-stage {
-    right: auto;
-    left: 45px;
-  }
-
-  /* هاله انرژی پس‌زمینه راکتور */
-  #slide-vision .reactor-aura {
-    position: absolute;
-    inset: 30px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(236,88,0,0.32) 0%, rgba(0,150,255,0.14) 45%, transparent 72%);
-    filter: blur(28px);
-    animation: auraPulse 4s ease-in-out infinite alternate;
-  }
-
-  /* شبکه هدف‌گیری سایبرنتیک پشت راکتور */
-  #slide-vision .reactor-grid {
-    position: absolute;
-    inset: 40px;
-    border-radius: 50%;
-    background:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 26px 26px,
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 26px 26px;
-    -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-    mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-  }
-
-  /* کانتینر اصلی SVG */
-  #slide-vision .reactor-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  /* انیمیشن‌های چرخش رینگ‌های راکتور */
-  #slide-vision .spin-cw-slow {
-    transform-origin: 250px 250px;
-    animation: rSpinCW 36s linear infinite;
-  }
-  #slide-vision .spin-ccw-med {
-    transform-origin: 250px 250px;
-    animation: rSpinCCW 20s linear infinite;
-  }
-  #slide-vision .spin-cw-fast {
-    transform-origin: 250px 250px;
-    animation: rSpinCW 10s linear infinite;
-  }
-
-  /* انیمیشن معلق بودن و تپش حرف A در مرکز */
-  #slide-vision .monolith-a {
-    transform-origin: 250px 250px;
-    animation: monolithFloat 4.5s ease-in-out infinite;
-    filter: drop-shadow(0 25px 45px rgba(0,0,0,0.85)) drop-shadow(0 0 35px rgba(236,88,0,0.4));
-  }
-
-  /* ذرات کوانتومی صعودکننده */
-  #slide-vision .q-spark {
-    animation: sparkRise var(--d, 3s) linear infinite;
-    animation-delay: var(--dl, 0s);
-  }
-
-  /* تگ‌های تله‌متری شناور اطراف راکتور */
-  #slide-vision .hud-tag {
-    position: absolute;
-    font: 600 10px "JetBrains Mono", monospace;
-    letter-spacing: 0.12em;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: rgba(3, 10, 18, 0.82);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.75);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  #slide-vision .hud-tag i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--c, var(--o));
-    box-shadow: 0 0 8px var(--c, var(--o));
-  }
-  #slide-vision .hud-tag.t1 { top: 48px; left: 40px; animation: tagBob 4s ease-in-out infinite; }
-  #slide-vision .hud-tag.t2 { bottom: 58px; right: 30px; animation: tagBob 4s ease-in-out infinite 1.5s; }
-
-  @keyframes rSpinCW { to { transform: rotate(360deg); } }
-  @keyframes rSpinCCW { to { transform: rotate(-360deg); } }
-  @keyframes auraPulse {
-    0% { transform: scale(0.92); opacity: 0.75; }
-    100% { transform: scale(1.08); opacity: 1; }
-  }
-  @keyframes monolithFloat {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-12px) scale(1.03); }
-  }
-  @keyframes sparkRise {
-    0% { transform: translateY(40px) scale(0.4); opacity: 0; }
-    30% { opacity: 1; }
-    80% { opacity: 0.9; }
-    100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
-  }
-  @keyframes tagBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-</style>
-
-<!-- ===== SLIDE 1 · VISION (QUANTUM REACTOR & 3D CYBERNETIC A ENGINE) ===== -->
-<style>
-  #slide-vision .reactor-stage {
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    width: 520px;
-    height: 520px;
-    transform: translateY(-50%);
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    z-index: 1;
-  }
-  html[dir="rtl"] #slide-vision .reactor-stage {
-    right: auto;
-    left: 45px;
-  }
-
-  /* هاله انرژی پس‌زمینه راکتور */
-  #slide-vision .reactor-aura {
-    position: absolute;
-    inset: 30px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(236,88,0,0.32) 0%, rgba(0,150,255,0.14) 45%, transparent 72%);
-    filter: blur(28px);
-    animation: auraPulse 4s ease-in-out infinite alternate;
-  }
-
-  /* شبکه هدف‌گیری سایبرنتیک پشت راکتور */
-  #slide-vision .reactor-grid {
-    position: absolute;
-    inset: 40px;
-    border-radius: 50%;
-    background:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 26px 26px,
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px) 0 0 / 26px 26px;
-    -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-    mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-  }
-
-  #slide-vision .reactor-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  #slide-vision .spin-cw-slow {
-    transform-origin: 250px 250px;
-    animation: rSpinCW 36s linear infinite;
-  }
-  #slide-vision .spin-ccw-med {
-    transform-origin: 250px 250px;
-    animation: rSpinCCW 20s linear infinite;
-  }
-  #slide-vision .spin-cw-fast {
-    transform-origin: 250px 250px;
-    animation: rSpinCW 10s linear infinite;
-  }
-
-  #slide-vision .monolith-a {
-    transform-origin: 250px 250px;
-    animation: monolithFloat 4.5s ease-in-out infinite;
-    filter: drop-shadow(0 25px 45px rgba(0,0,0,0.9)) drop-shadow(0 0 35px rgba(236,88,0,0.4));
-  }
-
-  #slide-vision .q-spark {
-    animation: sparkRise var(--d, 3s) linear infinite;
-    animation-delay: var(--dl, 0s);
-  }
-
-  #slide-vision .hud-tag {
-    position: absolute;
-    font: 600 10px "JetBrains Mono", monospace;
-    letter-spacing: 0.12em;
-    padding: 5px 10px;
-    border-radius: 8px;
-    background: rgba(3, 10, 18, 0.82);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.75);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  #slide-vision .hud-tag i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--c, var(--o));
-    box-shadow: 0 0 8px var(--c, var(--o));
-  }
-  #slide-vision .hud-tag.t1 { top: 48px; left: 40px; animation: tagBob 4s ease-in-out infinite; }
-  #slide-vision .hud-tag.t2 { bottom: 58px; right: 30px; animation: tagBob 4s ease-in-out infinite 1.5s; }
-
-  @keyframes rSpinCW { to { transform: rotate(360deg); } }
-  @keyframes rSpinCCW { to { transform: rotate(-360deg); } }
-  @keyframes auraPulse {
-    0% { transform: scale(0.92); opacity: 0.75; }
-    100% { transform: scale(1.08); opacity: 1; }
-  }
-  @keyframes monolithFloat {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-12px) scale(1.03); }
-  }
-  @keyframes sparkRise {
-    0% { transform: translateY(40px) scale(0.4); opacity: 0; }
-    30% { opacity: 1; }
-    80% { opacity: 0.9; }
-    100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
-  }
-  @keyframes tagBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-</style>
-
+<!-- ===== SLIDE 1 · VISION (MINIMALIST BLACK "A" WITH 360° ORBIT & FULL IGNITION FLASH) ===== -->
 <section class="sl on" id="slide-vision" data-t="Vision" data-t-fa="چشم‌انداز">
  
- <div class="reactor-stage a">
-  <div class="reactor-aura"></div>
-  <div class="reactor-grid"></div>
-
-  <div class="hud-tag t1" style="--c:var(--gn)"><i></i><span>CHAIN ID · 505</span></div>
-  <div class="hud-tag t2" style="--c:var(--o)"><i></i><span>RWA CORE · ONLINE</span></div>
-
-  <svg class="reactor-svg" viewBox="0 0 500 500" aria-label="Aervynx Quantum Core">
+ <div class="minimal-a-stage a">
+  <svg class="minimal-a-svg" viewBox="0 0 500 500" aria-label="Aervynx Minimalist Monolith A">
    <defs>
-    <!-- رنگ مشکی خالص برای داخل بدنه حرف A -->
-    <linearGradient id="armorDark" x1="0%" y1="0%" x2="100%" y2="100%">
-     <stop offset="0%" stop-color="#000000"/>
-     <stop offset="100%" stop-color="#000000"/>
-    </linearGradient>
-
-    <linearGradient id="armorBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-     <stop offset="0%" stop-color="#EC5800" stop-opacity="0.55"/>
-     <stop offset="50%" stop-color="#0F172A" stop-opacity="0.9"/>
-     <stop offset="100%" stop-color="#0096FF" stop-opacity="0.45"/>
-    </linearGradient>
-
-    <linearGradient id="plasmaOrange" x1="0%" y1="100%" x2="100%" y2="0%">
+    <linearGradient id="aOrangeBeam" x1="0%" y1="0%" x2="100%" y2="100%">
      <stop offset="0%" stop-color="#EC5800"/>
-     <stop offset="50%" stop-color="#FF9944"/>
-     <stop offset="100%" stop-color="#FFD000"/>
+     <stop offset="50%" stop-color="#FFB37B"/>
+     <stop offset="100%" stop-color="#EC5800"/>
     </linearGradient>
-
-    <linearGradient id="plasmaBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-     <stop offset="0%" stop-color="#00E5FF"/>
-     <stop offset="100%" stop-color="#0096FF"/>
+    <linearGradient id="aFullIgniteFill" x1="0%" y1="0%" x2="0%" y2="100%">
+     <stop offset="0%" stop-color="#FF944D" stop-opacity="0.48"/>
+     <stop offset="55%" stop-color="#EC5800" stop-opacity="0.28"/>
+     <stop offset="100%" stop-color="#EC5800" stop-opacity="0.12"/>
     </linearGradient>
-
-    <linearGradient id="laserLine" x1="0%" y1="0%" x2="100%" y2="0%">
-     <stop offset="0%" stop-color="transparent"/>
-     <stop offset="20%" stop-color="#EC5800"/>
-     <stop offset="50%" stop-color="#FFFFFF"/>
-     <stop offset="80%" stop-color="#0096FF"/>
-     <stop offset="100%" stop-color="transparent"/>
-    </linearGradient>
-
-    <clipPath id="aClip">
-     <path d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z M250 162 L219 266 L281 266 Z" clip-rule="evenodd"/>
-    </clipPath>
    </defs>
 
-   <g class="spin-cw-slow">
-    <circle cx="250" cy="250" r="228" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <circle cx="250" cy="250" r="220" fill="none" stroke="rgba(236,88,0,0.35)" stroke-width="2" stroke-dasharray="4 14"/>
-    <polygon points="250,42 430,146 430,354 250,458 70,354 70,146" fill="none" stroke="rgba(0,150,255,0.18)" stroke-width="1.2" stroke-dasharray="10 8"/>
-    <path d="M250,14 L250,28 M250,472 L250,486 M14,250 L28,250 M472,250 L486,250" stroke="#EC5800" stroke-width="2.5" stroke-linecap="round"/>
-   </g>
+   <!-- ۱. بدنه پایه کاملاً مشکی حرف A -->
+   <path fill="#020509"
+         stroke="rgba(236,88,0,0.18)"
+         stroke-width="2"
+         stroke-linejoin="round"
+         d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z M250 162 L219 266 L281 266 Z"
+         fill-rule="evenodd"/>
 
-   <g class="spin-ccw-med">
-    <circle cx="250" cy="250" r="186" fill="none" stroke="url(#plasmaOrange)" stroke-width="3.5" stroke-dasharray="110 180" stroke-linecap="round"/>
-    <circle cx="250" cy="250" r="172" fill="none" stroke="url(#plasmaBlue)" stroke-width="2" stroke-dasharray="60 120" stroke-linecap="round" opacity="0.8"/>
-    <circle cx="250" cy="64" r="5" fill="#FF9944"/>
-    <circle cx="250" cy="436" r="5" fill="#00E5FF"/>
-   </g>
+   <!-- ۲. پرتو نوری که یک دور کامل ۳۶۰ درجه (pathLength=1000) دور کل مرز بیرونی و مثلث داخلی می‌چرخد -->
+   <path class="a-orbit-beam"
+         pathLength="1000"
+         d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z"/>
 
-   <g class="spin-cw-fast">
-    <circle cx="250" cy="250" r="142" fill="none" stroke="rgba(236,88,0,0.5)" stroke-width="1.5" stroke-dasharray="25 70 10 40" stroke-linecap="round"/>
-   </g>
+   <path class="a-orbit-beam-inner"
+         pathLength="1000"
+         d="M250 162 L219 266 L281 266 Z"/>
 
-   <g opacity="0.35">
-    <line x1="50" y1="250" x2="450" y2="250" stroke="url(#laserLine)" stroke-width="1" stroke-dasharray="4 6"/>
-    <line x1="250" y1="50" x2="250" y2="450" stroke="url(#laserLine)" stroke-width="1" stroke-dasharray="4 6"/>
-   </g>
-
-   <!-- مونوگرام غول‌پیکر و سه‌بعدی "A" با داخل کاملاً مشکی -->
-   <g class="monolith-a">
-    
-    <path fill="url(#armorBevel)" 
-          d="M250 87 L398 407 L326 407 L296 334 L204 334 L174 407 L102 407 Z M250 174 L219 278 L281 278 Z" 
+   <!-- ۳. لایه روشن شدن کامل کل حرف A بلافاصله پس از تکمیل یک دور چرخش نور -->
+   <g class="a-full-ignite">
+    <path fill="url(#aFullIgniteFill)"
+          stroke="#FF8533"
+          stroke-width="5"
+          stroke-linejoin="round"
+          d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z M250 162 L219 266 L281 266 Z"
           fill-rule="evenodd"/>
-
-    <!-- بدنه اصلی با داخل مشکی خالص -->
-    <path fill="url(#armorDark)" stroke="rgba(255,255,255,0.18)" stroke-width="2" 
-          d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z M250 162 L219 266 L281 266 Z" 
-          fill-rule="evenodd"/>
-
-    <g stroke="rgba(255,255,255,0.06)" stroke-width="1.5" fill="none">
-     <path d="M250 98 L138 380 M250 98 L362 380"/>
-     <path d="M196 300 L304 300"/>
-    </g>
-
-    <!-- هسته مثلثی راکتور در دل حرف A -->
-    <polygon points="250,162 219,266 281,266" fill="url(#plasmaOrange)" opacity="0.18">
-     <animate attributeName="opacity" values="0.08;0.38;0.08" dur="1.8s" repeatCount="indefinite"/>
-    </polygon>
-
-    <path fill="none" stroke="url(#plasmaOrange)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
-          d="M250 75 L390 395 L322 395 L292 322 L208 322 L178 395 L110 395 Z">
-     <animate attributeName="stroke-dasharray" values="0,1200; 600,600; 1200,0" dur="3.2s" repeatCount="indefinite"/>
-    </path>
-
-    <polygon points="250,162 219,266 281,266" fill="none" stroke="url(#plasmaBlue)" stroke-width="3" stroke-linejoin="round">
-     <animate attributeName="stroke-dasharray" values="320,0; 0,320; 320,0" dur="2.4s" repeatCount="indefinite"/>
-    </polygon>
-
-    <!-- پرتو اسکنر هولوگرافیک -->
-    <g clip-path="url(#aClip)">
-     <rect x="90" y="60" width="320" height="10" fill="url(#laserLine)" opacity="0.85">
-      <animate attributeName="y" values="65; 405; 65" dur="2.6s" repeatCount="indefinite"/>
-     </rect>
-    </g>
-
-    <circle cx="250" cy="75" r="5" fill="#FFFFFF"/>
-    <circle cx="110" cy="395" r="4.5" fill="#FF9944"/>
-    <circle cx="390" cy="395" r="4.5" fill="#EC5800"/>
-    <circle cx="208" cy="322" r="3.5" fill="#00E5FF"/>
-    <circle cx="292" cy="322" r="3.5" fill="#00E5FF"/>
-   </g>
-
-   <g>
-    <rect class="q-spark" style="--d:2.6s;--dl:0s" x="155" y="340" width="5" height="5" fill="#EC5800" rx="1"/>
-    <rect class="q-spark" style="--d:3.2s;--dl:0.7s" x="340" y="350" width="4" height="4" fill="#00E5FF" rx="1"/>
-    <rect class="q-spark" style="--d:2.3s;--dl:1.2s" x="200" y="390" width="6" height="6" fill="#FF9944" rx="1"/>
-    <rect class="q-spark" style="--d:2.9s;--dl:0.4s" x="295" y="380" width="4" height="4" fill="#EC5800" rx="1"/>
-    <rect class="q-spark" style="--d:2.1s;--dl:1.6s" x="248" y="130" width="5" height="5" fill="#FFFFFF" rx="1"/>
    </g>
   </svg>
  </div>
@@ -1165,29 +947,33 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
   </div>
  </div>
 </section>
-<!-- ===== SLIDE 2 · PROBLEM AND SOLUTION (30% LARGER DIAGRAM) ===== -->
+
+<!-- ===== SLIDE 2 · PROBLEM AND SOLUTION ===== -->
 <section class="sl g2" data-t="Problem and solution" data-t-fa="مسئله و راهکار" style="grid-template-columns:0.95fr 1.05fr">
  <div>
   <h2 class="a">
-   <span data-en="Physical assets live in silos. " data-fa="دارایی‌های فیزیکی در سیلوها محبوسند. ">Physical assets live in silos. </span>
-   <span style="color:var(--m)" data-en="We connect them to trustless finance." data-fa="ما آنها را به تسویه غیرمتمرکز متصل می‌کنیم.">We connect them to trustless finance.</span>
+   <span data-en="Real-world asset transactions are fragmented. " data-fa="تراکنش‌های دارایی‌های دنیای واقعی پراکنده‌اند. ">Real-world asset transactions are fragmented. </span>
+   <span style="color:var(--m)" data-en="AERVYNX connects assets, transactions and finance." data-fa="AERVYNX دارایی‌ها، تراکنش‌ها و خدمات مالی را به هم متصل می‌کند.">AERVYNX connects assets, transactions and finance.</span>
   </h2>
-  <p class="sub a" 
-     data-en="Drones, vehicles and travel run on disconnected rails. AERVYNX.ONE bridges them on one chain." 
-     data-fa="لجستیک پهپادی، ناوگان خودرویی و بلیت‌های پرواز روی ریل‌های جداگانه کار می‌کنند؛ AERVYNX.ONE همه را روی یک زنجیره متصل می‌کند.">Drones, vehicles and travel run on disconnected rails. AERVYNX.ONE bridges them on one chain.</p>
+  <p class="sub a"
+     data-en="Across drones, vehicles and travel, asset records, payments and fulfillment often operate in separate systems. AERVYNX brings tokenization, conditional settlement and flexible payment options into one on-chain ecosystem."
+     data-fa="در حوزه پهپادها، خودروها و سفر، اطلاعات دارایی‌ها، پرداخت‌ها و فرآیند تحویل اغلب در سیستم‌های جداگانه فعالیت می‌کنند. AERVYNX توکنایز کردن دارایی‌ها، تسویه مشروط و گزینه‌های پرداخت منعطف را در یک اکوسیستم بلاکچینی گرد هم می‌آورد.">Across drones, vehicles and travel, asset records, payments and fulfillment often operate in separate systems. AERVYNX brings tokenization, conditional settlement and flexible payment options into one on-chain ecosystem.</p>
  </div>
+
  <div class="flow-wrap a">
   <div class="flow">
    <div class="col dim">
-    <span class="chip" data-en="Drones" data-fa="پهپادها">Drones</span>
-    <span class="chip" data-en="Vehicles" data-fa="خودروها">Vehicles</span>
-    <span class="chip" data-en="Travel" data-fa="پروازها">Travel</span>
+    <span class="chip" data-en="Drones & Logistics" data-fa="پهپاد و لجستیک">Drones & Logistics</span>
+    <span class="chip" data-en="Vehicles & Mobility" data-fa="خودرو و حمل‌ونقل">Vehicles & Mobility</span>
+    <span class="chip" data-en="Travel & Tickets" data-fa="سفر و بلیت">Travel & Tickets</span>
    </div>
+
    <div class="hub">A</div>
+
    <div class="col">
-    <span class="chip hot" data-en="Escrow" data-fa="امانت هوشمند (Escrow)">Escrow</span>
-    <span class="chip hot" data-en="Tokenization" data-fa="توکنایز دارایی (RWA)">Tokenization</span>
-    <span class="chip hot" data-en="BNPL" data-fa="خرید اقساطی (BNPL)">BNPL</span>
+    <span class="chip hot" data-en="Asset Tokenization" data-fa="توکنایز کردن دارایی‌ها">Asset Tokenization</span>
+    <span class="chip hot" data-en="Smart Escrow" data-fa="امانت‌گذاری هوشمند">Smart Escrow</span>
+    <span class="chip hot" data-en="Flexible Payments" data-fa="پرداخت‌های منعطف">Flexible Payments</span>
    </div>
   </div>
  </div>
@@ -1272,16 +1058,13 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
     data-fa="ساختار به صورت تصویری است. منوط به ساختاربندی حقوقی و قوانین حاکم؛ توکن به تنهایی سند مالکیت رسمی نیست.">Illustrative structure. Subject to legal structuring and applicable regulation; a token alone is not legal title.</p>
 </section>
 
-<!-- ===== SLIDE 5 · LOGISTICS AND ESCROW (EDITED & STRUCTURED) ===== -->
+<!-- ===== SLIDE 5 · LOGISTICS AND ESCROW ===== -->
 <section class="sl g2" data-t="Logistics and escrow" data-t-fa="لجستیک و امانت هوشمند">
  <div class="rel a">
-  <!-- افکت نئونی پشت عکس پهپاد -->
   <div class="nfc" style="top:50%;left:50%;transform:translate(-50%,-50%);z-index:0">
     <i style="animation:ping 4s ease-out infinite"></i>
     <i style="animation:ping 4s ease-out infinite;animation-delay:1.3s"></i>
   </div>
-  
-  <!-- عکس پهپاد شما با انیمیشن معلق (تگ‌های SVG کامل حذف شدند) -->
   <img class="drone-float mid" src="assets/how-it-works.webp" alt="Aervynx Delivery Drone" style="position:relative;z-index:1;mix-blend-mode:screen;filter:drop-shadow(0 20px 40px rgba(236,88,0,0.3));width:110%">
  </div>
  <div>
@@ -1331,14 +1114,13 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 6 · MARKETPLACE AND BNPL (WEBSITE CARD + NEW BNPL CHART) ===== -->
+<!-- ===== SLIDE 6 · MARKETPLACE AND BNPL ===== -->
 <section class="sl" data-t="Marketplace and BNPL" data-t-fa="مارکت‌پلیس و خرید اقساطی">
  <h2 class="a" style="max-width:22ch">
   <span data-en="Rent it. Own it. " data-fa="اجاره کنید. مالک شوید. ">Rent it. Own it. </span>
   <span style="color:var(--m)" data-en="Pay later." data-fa="قسطی بپردازید.">Pay later.</span>
  </h2>
  <div class="two">
-  <!-- Left Box: Website 3D Cyber-Card -->
   <div class="card a" style="padding:24px 28px">
    <span class="chip hot" data-en="Rentable utility NFTs" data-fa="توکن‌های کاربردی قابل اجاره">Rentable utility NFTs</span>
    
@@ -1381,7 +1163,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
       data-fa="حقوق استفاده زمان‌بندی‌شده برای دارایی‌ها، بلیت‌ها و مزایا، قابل اجاره بدون نیاز به انتقال مالکیت اصلی (استاندارد ERC-4907).">Time-boxed usage rights for assets, tickets and perks, rentable without transferring ownership (ERC-4907).</p>
   </div>
 
-  <!-- Right Box: Animated Cross-Wallet BNPL Chart -->
   <div class="card a" style="padding:24px 28px">
    <span class="chip" style="border-color:var(--b);color:var(--t)" data-en="Cross-wallet BNPL" data-fa="خرید اقساطی بین‌والتی (BNPL)">Cross-wallet BNPL</span>
    
@@ -1419,22 +1200,19 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 7 · PLAY TO DISCOUNT (LIVE ARCADE GAME) ===== -->
+<!-- ===== SLIDE 7 · PLAY TO DISCOUNT ===== -->
 <section class="sl g2" id="s7" data-t="Play to discount" data-t-fa="بازی و پاداش تخفیف" style="grid-template-columns:1.25fr 1fr">
  
- <!-- Live Arcade Game Engine -->
  <div class="arc-wrap a">
   <div class="arc-bg"></div>
   <div class="arc-grid"></div>
   <div class="arc-stars"></div>
 
-  <!-- Score HUD -->
   <div class="arc-hud">
    <span data-en="LIVE SCORE" data-fa="امتیاز زنده">LIVE SCORE</span>
    <b id="score">0</b>
   </div>
 
-  <!-- Enemy Drone 1 -->
   <div class="arc-enemy e1">
    <div class="arc-laser-e"></div>
    <svg viewBox="0 0 100 100" style="filter:drop-shadow(0 10px 15px rgba(236,88,0,0.4))">
@@ -1446,7 +1224,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
    </svg>
   </div>
 
-  <!-- Enemy Drone 2 -->
   <div class="arc-enemy e2">
    <div class="arc-laser-e"></div>
    <svg viewBox="0 0 100 100" style="filter:drop-shadow(0 10px 15px rgba(236,88,0,0.4))">
@@ -1458,7 +1235,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
    </svg>
   </div>
 
-  <!-- Enemy Drone 3 -->
   <div class="arc-enemy e3">
    <div class="arc-laser-e"></div>
    <svg viewBox="0 0 100 100" style="filter:drop-shadow(0 10px 15px rgba(236,88,0,0.4))">
@@ -1470,7 +1246,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
    </svg>
   </div>
 
-  <!-- Player Drone (Bottom Center) -->
   <div class="arc-player">
    <div class="arc-laser-p l1"></div>
    <div class="arc-laser-p l2"></div>
@@ -1502,7 +1277,7 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 8 · AIR TRAVEL AND DOTO (1D ORANGE PLANE & RTL SWAP) ===== -->
+<!-- ===== SLIDE 8 · AIR TRAVEL AND DOTO ===== -->
 <section class="sl" data-t="Air travel and DOTO" data-t-fa="گردشگری هوایی و DOTO">
  <h2 class="a" style="max-width:20ch">
   <span data-en="Flights as NFTs. " data-fa="بلیت پرواز به عنوان NFT. ">Flights as NFTs. </span>
@@ -1515,7 +1290,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
     <path d="M0 95 Q200 -45 400 95" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="6 8"/>
     <circle cx="0" cy="95" r="4" fill="var(--o)"/>
     <circle cx="400" cy="95" r="4" fill="var(--b)"/>
-    <!-- آیکون یک‌بعدی هواپیمای نارنجی -->
     <g filter="drop-shadow(0 0 10px #EC5800)">
      <path d="M15,0 L-10,-9 L-5,-2 L-14,-2 L-17,-6 L-19,-6 L-17,0 L-19,6 L-17,6 L-14,2 L-5,2 L-10,9 Z" fill="none" stroke="#EC5800" stroke-width="2" stroke-linejoin="round"/>
      <animateMotion dur="4s" repeatCount="indefinite" rotate="auto" path="M0 95 Q200 -45 400 95"/>
@@ -1534,7 +1308,7 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 9 · CARD AND BITBANK (EDITED COPY + WEBSITE 3D CARD) ===== -->
+<!-- ===== SLIDE 9 · CARD AND BITBANK (FIXED LAYOUT MATCHING ORIGINAL) ===== -->
 <section class="sl g2" data-t="Card and BitBank" data-t-fa="کارت هوشمند و بیت‌بانک">
  <div>
   <h2 class="a" style="font-size:44px;max-width:19ch">
@@ -1607,7 +1381,7 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 10 · MARKET OPPORTUNITY (ENGINEERED ANIMATED TAM/SAM/SOM) ===== -->
+<!-- ===== SLIDE 10 · MARKET OPPORTUNITY ===== -->
 <section class="sl g2" data-t="Market Opportunity" data-t-fa="اندازه و فرصت بازار">
  <div>
   <h2 class="a">
@@ -1642,7 +1416,6 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
   </ul>
  </div>
 
- <!-- Engineered Holographic Radar TAM/SAM/SOM -->
  <div class="a" style="display:flex;justify-content:center;align-items:center;position:relative">
   <svg viewBox="0 0 420 420" width="390" height="390" style="overflow:visible">
    <defs>
@@ -1804,7 +1577,7 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 13 · TOKENOMICS & DOTO UTILITY (FIXED STATIC LAYOUT) ===== -->
+<!-- ===== SLIDE 13 · TOKENOMICS & DOTO UTILITY ===== -->
 <section class="sl g2" data-t="Tokenomics" data-t-fa="اقتصاد توکن و کاربردها" style="grid-template-columns:0.95fr 1.05fr;gap:44px">
  <div>
   <h2 class="a" style="font-size:46px">
@@ -1864,7 +1637,7 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
  </div>
 </section>
 
-<!-- ===== SLIDE 14 · TEAM (SELF-CONTAINED HTML + CSS) ===== -->
+<!-- ===== SLIDE 14 · TEAM ===== -->
 <style>
   #slide-team .team-header-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
   #slide-team .team-header-row h2{font-size:40px;line-height:1;margin:0}
@@ -1896,13 +1669,11 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
 
  <div class="team-deck-grid a">
   
-  <!-- 1. Ali Nasirloo -->
   <div class="team-deck-card" style="--c:var(--o)">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">AN</span>
-    <!-- محل بارگذاری عکس نفر اول (علی نصیرلو): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/Ali_Nasirlou.jpg" alt="Ali Nasirlou" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
@@ -1915,32 +1686,28 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
    </div>
   </div>
 
-  <!-- 2. Mohammad Hossein Ghiasvand -->
   <div class="team-deck-card" style="--c:var(--b)">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">MG</span>
-    <!-- محل بارگذاری عکس نفر دوم (محمدحسین غیاثوند): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/Mmd_Cyrax2.jpg" alt="M. H. Ghiasvand" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
     <div class="team-meta">
      <b data-en="M. H. Ghiasvand" data-fa="محمدحسین غیاثوند">M. H. Ghiasvand</b>
-     <span class="team-role-pill" data-en="Founder & Smart Contract & Web Developer" data-fa="بنیان‌گذار و توسعه قراردادهای هوشمند و وب">Founder & Smart Contract & Web Developer</span>
+     <span class="team-role-pill" data-en="Founder & Smart Contract" data-fa="بنیان‌گذار و توسعه قراردادهای هوشمند">Founder & Smart Contract</span>
     </div>
     <p data-en="Smart Contract Development and Implementation, On-chain Mechanism Design, and Building Decentralized Solutions on EVM-compatible Networks." 
        data-fa="توسعه و پیاده‌سازی قراردادهای هوشمند، طراحی سازوکارهای آن‌چین و ساخت راهکارهای غیرمتمرکز مبتنی بر EVM.">Smart Contract Development and Implementation, On-chain Mechanism Design, and Building Decentralized Solutions on EVM-compatible Networks.</p>
    </div>
   </div>
 
-  <!-- 3. Parsa Abolhasani Rad -->
   <div class="team-deck-card" style="--c:var(--gn)">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">PA</span>
-    <!-- محل بارگذاری عکس نفر سوم (پارسا ابوالحسنی راد): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/Parsa-Rad.jpg" alt="Parsa Abolhasani Rad" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
@@ -1948,20 +1715,16 @@ html[dir="rtl"] .road-laser{transform-origin:right center}
      <b data-en="Parsa Abolhasani" data-fa="پارسا ابوالحسنی راد">Parsa Abolhasani</b>
      <span class="team-role-pill" data-en="Founder & Technical Advisor" data-fa="بنیان‌گذار و مشاور فنی">Founder & Technical Advisor</span>
     </div>
-    <p data-en="
-Technical Consulting and Solution Architecture for Blockchain Systems, Account Abstraction (ERC-4337), and Web3 Infrastructure Integration." 
-       data-fa="مشاوره فنی و راهبری معماری راهکارهای بلاکچینی, انتزاع حساب (ERC-4337) و یکپارچه‌سازی زیرساخت‌های Web3 ">
-Technical Consulting and Solution Architecture for Blockchain Systems, Account Abstraction (ERC-4337), and Web3 Infrastructure Integration.</p>
+    <p data-en="Technical Consulting and Solution Architecture for Blockchain Systems, Account Abstraction (ERC-4337), and Web3 Infrastructure Integration." 
+       data-fa="مشاوره فنی و راهبری معماری راهکارهای بلاکچینی, انتزاع حساب (ERC-4337) و یکپارچه‌سازی زیرساخت‌های Web3 ">Technical Consulting and Solution Architecture for Blockchain Systems, Account Abstraction (ERC-4337), and Web3 Infrastructure Integration.</p>
    </div>
   </div>
 
-  <!-- 4. Marzieh Saqeb Alizadeh -->
   <div class="team-deck-card" style="--c:#FFD000">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">MS</span>
-    <!-- محل بارگذاری عکس نفر چهارم (مرضیه ثاقب علیزاده): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/Alizadeh.jpg" alt="Marzieh Saqeb Alizadeh" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
@@ -1974,13 +1737,11 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
    </div>
   </div>
 
-  <!-- 5. Milad Kalhor -->
   <div class="team-deck-card" style="--c:var(--b)">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">MK</span>
-    <!-- محل بارگذاری عکس نفر پنجم (میلاد کلهر): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/Milad_Kalhor.jpg" alt="Milad Kalhor" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
@@ -1993,13 +1754,11 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
    </div>
   </div>
 
-  <!-- 6. Nika Vahidi -->
   <div class="team-deck-card" style="--c:var(--r)">
    <div class="team-portrait">
     <span class="hud-corner"></span>
     <span class="hud-status"></span>
     <span class="initials">NV</span>
-    <!-- محل بارگذاری عکس نفر ششم (نیکا وحیدی): آدرس عکس را داخل src قرار دهید -->
     <img src="assets/nika-vahidi.jpg" alt="Nika Vahidi" onerror="this.style.display='none'">
    </div>
    <div class="team-body">
@@ -2015,7 +1774,7 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
  </div>
 </section>
 
-<!-- ===== SLIDE 15 · DOTONE HOLDING SYNERGIES (FIXED STATIC LAYOUT) ===== -->
+<!-- ===== SLIDE 15 · DOTONE HOLDING SYNERGIES ===== -->
 <section class="sl g2" data-t="DotOne Synergies" data-t-fa="هم‌افزایی هلدینگ دات‌وان" style="grid-template-columns:1fr 1.1fr;gap:44px">
  <div>
   <h2 class="a" style="font-size:44px">
@@ -2112,7 +1871,7 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
  </div>
 </section>
 
-<!-- ===== SLIDE 17 · ROADMAP (ANIMATED LASER TRACK & PULSING NODES) ===== -->
+<!-- ===== SLIDE 17 · ROADMAP ===== -->
 <section class="sl" data-t="Roadmap" data-t-fa="نقشه راه اجرایی">
  <div>
   <h2 class="a" style="max-width:24ch">
@@ -2162,7 +1921,7 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
     data-fa="مایلستون‌های نقشه راه بر اساس برنامه اجرایی فعلی تنظیم شده و منوط به ممیزی‌های امنیتی، استانداردهای حقوقی و پیشرفت یکپارچه‌سازی با شرکای تجاری است.">Roadmap and milestones represent current development plans and are subject to security audits, regulatory approvals, and partner integrations.</p>
 </section>
 
-<!-- ===== SLIDE 18 · CLOSE & CONTACT (5B TOMAN / $19,230 @ 260K IRR/USD) ===== -->
+<!-- ===== SLIDE 18 · CLOSE & CONTACT ===== -->
 <section class="sl g2" data-t="Join the Build" data-t-fa="ارتباط و مشارکت" style="grid-template-columns:1.1fr 1fr;gap:44px">
  <div>
   <h2 class="a" style="font-size:46px;line-height:1.1">
@@ -2183,37 +1942,25 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
  </div>
 
  <div>
-  <!-- =========================================================================
-       راهنمای ویرایش دستی متون باکس جذب سرمایه (اسلاید ۱۸):
-       در این پروژه هر متن دارای ۳ بخش است که برای تغییر دستی باید هر ۳ را ویرایش کنید:
-       ۱. ویژگی data-en="...": متنی که در حالت انگلیسی نمایش داده می‌شود.
-       ۲. ویژگی data-fa="...": متنی که در حالت فارسی نمایش داده می‌شود.
-       ۳. متن داخل خود تگ (بین <span ...> و </span>): متن پیش‌فرض زمان بارگذاری اولیه.
-  ========================================================================== -->
   <div class="card a" style="padding:26px 30px">
-   <!-- ۱. عنوان برچسب بالای باکس جذب سرمایه -->
    <span class="chip hot" data-en="Strategic Round" data-fa="راند جذب سرمایه استراتژیک">Strategic Round</span>
    
    <div style="margin:20px 0;display:grid;gap:16px">
     <div>
-     <!-- ۲. عنوان بخش میزان سرمایه‌پذیری -->
      <span style="font-size:11px;color:var(--m);display:block;text-transform:uppercase;letter-spacing:1px" 
            data-en="Target Raise" 
            data-fa="میزان سرمایه‌پذیری">Target Raise</span>
      
-     <!-- ۳. مبلغ جذب سرمایه (۵ میلیارد تومان / معادل ۱۹,۲۳۰ دلار با نرخ دلار ۲۶۰ هزار تومان) -->
      <b class="mono" style="font-size:22px;color:var(--t);display:block;margin-top:4px"
         data-en="$19,230 (5B Toman)"
         data-fa="۵ میلیارد تومان (~$19,230)">$19,230 (5B Toman)</b>
      
-     <!-- ۴. زیرنویس نرخ تسعیر و مرحله جذب سرمایه -->
      <span class="mono" style="font-size:12px;color:var(--o);display:block;margin-top:2px"
            data-en="Seed Stage · Calculated @ 260,000 Toman / USD"
            data-fa="مرحله بذری (Seed) · محاسبه‌شده با نرخ دلار ۲۶۰,۰۰۰ تومان">Seed Stage · Calculated @ 260,000 Toman / USD</span>
     </div>
     
     <div>
-     <!-- ۵. عنوان و متن محل مصرف منابع -->
      <span style="font-size:11px;color:var(--m);display:block;text-transform:uppercase;letter-spacing:1px" 
            data-en="Capital Allocation" 
            data-fa="محل مصرف منابع">Capital Allocation</span>
@@ -2223,7 +1970,6 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
     </div>
     
     <div style="border-top:1px solid var(--l);padding-top:14px;margin-top:4px">
-     <!-- ۶. اطلاعات تماس مستقیم -->
      <span style="font-size:11px;color:var(--m);display:block;text-transform:uppercase;letter-spacing:1px" 
            data-en="Direct Contact" 
            data-fa="ارتباط مستقیم با تیم">Direct Contact</span>
@@ -2321,7 +2067,6 @@ Technical Consulting and Solution Architecture for Blockchain Systems, Account A
     }
   }
 
-  // ایندکس‌گذاری انیمیشن‌های پله‌ای
   S.forEach(s => $$(".a", s).forEach((e, k) => e.style.setProperty("--i", k)));
 
   const nxBtn = $("#nx");

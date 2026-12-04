@@ -15,6 +15,7 @@
 
   const AERVNYX_ASSETS = {
   heroBackground:    "assets/hero7-city-drone.png",    // HERO: skyline + drone + autonomous vehicle (wide, 2400×1350)
+  heroBackgroundMobile: "assets/hero-mobile.png.PNG", // HERO MOBILE: skyline + drone + autonomous vehicle (wide, 2400×1350)
   tokenizedDrones:   "assets/tokenized-drones3.png",   // CARD 1: delivery drone (16:10, 1200×750)
   tokenizedVehicles: "assets/tokenized-vehicles3.png", // CARD 2: premium vehicle (16:10, 1200×750)
   zeroVault:         "assets/zerovault4.png",          // CARD 3: digital treasury vault (16:10, 1200×750)
@@ -45,7 +46,7 @@ const CONFIG = {
   ],
   // NAVIGATION: [label, target]
  
-  nav: [["Home", "#home"], ["Products", "#products"], ["Technology", "#technology"], ["Roadmap", "#roadmap"], ["Team", "#team"], ["Whitepaper", "whitepaper.html"], ["About", "#about"], ["Pitch Deck", "#pitchdeck"]],
+  nav: [["Home", "#home"], ["Products", "#products"], ["Technology", "#technology"], ["Roadmap", "#roadmap"], ["Team", "#team"], ["Whitepaper", "whitepaper.html"],["MVP Demo", "#mvp"], ["About", "#about"], ["Pitch Deck", "#pitchdeck"]],
   roadmap: [
     { icon: "flag", title: "Genesis & Architecture", time: "Phase 1 - 3 Months", text: "Initial ecosystem setup, conceptual design, and core infrastructure development." },
     { icon: "rocket", title: "Testnet Launch", time: "Phase 2 - 6 Months", text: "Beta release of ZeroVault, smart contract deployment, and initial security audits." },
@@ -54,26 +55,25 @@ const CONFIG = {
     { icon: "shield", title: "Full Autonomy", time: "Phase 5 - Ongoing", text: "Complete decentralization, DAO governance activation, and autonomous operations." }
   ],
 
- // PRODUCT CARDS (8 cards across 2 rows of 4)
+ // PRODUCT CARDS (8 cards across 2 rows of 4) — Linked to dedicated product pages
   products: [
-    { asset: "tokenizedDrones", icon: "drone", label: "Aerial logistics", title: "Tokenized Drones", href: "#ecosystem",
+    { asset: "tokenizedDrones", icon: "drone", label: "Aerial logistics", title: "Tokenized Drones", href: "product-drones.html",
       text: "Explore legally structured participation in drone-fleet economics, subject to the applicable terms." },
-    { asset: "tokenizedVehicles", icon: "car", label: "Mobility assets", title: "Tokenized Vehicles", href: "#ecosystem",
+    { asset: "tokenizedVehicles", icon: "car", label: "Mobility assets", title: "Tokenized Vehicles", href: "product-vehicles.html",
       text: "Discover tokenization models that may represent contractual rights or interests in dedicated vehicle entities." },
-    { asset: "zeroVault", icon: "vault", label: "Treasury security", title: "ZeroVault", href: "#technology",
+    { asset: "zeroVault", icon: "vault", label: "Treasury security", title: "ZeroVault", href: "product-zerovault.html",
       text: "Explore modular treasury security, role-based access, timelocks, emergency pausing, and controlled execution." },
-    { asset: "escrowDelivery", icon: "box", label: "Verified delivery", title: "Escrow & Delivery", href: "#technology",
+    { asset: "escrowDelivery", icon: "box", label: "Verified delivery", title: "Escrow & Delivery", href: "product-escrow.html",
       text: "Explore escrow workflows designed to release funds according to defined conditions and authenticated evidence." },
-    { asset: "nftAviation", icon: "plane", label: "Web3 aviation", title: "NFT Flight Tickets", href: "#ecosystem",
+    { asset: "nftAviation", icon: "plane", label: "Web3 aviation", title: "NFT Flight Tickets", href: "product-aviation.html",
       text: "Book airline tickets minted as on-chain NFTs. Unlock native token discounts and installment payments by holding eligible tier NFTs." },
-    { asset: "cryptoBankCard", icon: "card", label: "Instant POS settlement", title: "Direct Wallet Card", href: "#technology",
+    { asset: "cryptoBankCard", icon: "card", label: "Instant POS settlement", title: "Direct Wallet Card", href: "product-card.html",
       text: "Spend the real-time fiat value of your tokens at physical POS terminals via a bank card wired directly to your Web3 wallet." },
-    { asset: "nftMarketplace", icon: "market", label: "Utility & BNPL NFTs", title: "NFT Marketplace", href: "#ecosystem",
+    { asset: "nftMarketplace", icon: "market", label: "Utility & BNPL NFTs", title: "NFT Marketplace", href: "product-marketplace.html",
       text: "Trade ecosystem assets and exclusive Credit-Tier NFTs that grant wallet holders instant buy-now-pay-later installment privileges." },
-    { asset: "droneArcade", icon: "gamepad", label: "Play-to-earn arcade", title: "2D Drone Arcade", href: "#ecosystem",
+    { asset: "droneArcade", icon: "gamepad", label: "Play-to-earn arcade", title: "2D Drone Arcade", href: "product-arcade.html",
       text: "Pilot combat drones in a classic 2D aerial shooter. Score points to unlock store discount vouchers and exclusive reward NFTs." }
   ],
-
   // METRICS STRIP — labels only. Add value:"…" text only for real, verified figures.
   metrics: [
     { icon: "box", label: "Real-World Assets", value: "In Development" },
@@ -271,6 +271,125 @@ tech: [
   social: [["LinkedIn", "in", ""], ["X", "X", ""], ["Discord", "Dc", ""], ["YouTube", "Yt", ""]]
 };
 
+/* =====================================================
+   PERSIAN CONTENT (FA) — used when <html lang="fa"> (index-fa.html)
+   Same keys/order as CONFIG above. Anything not listed here
+   (motion, newsletterEndpoint, tech, hrefs, icons, images) is kept from CONFIG.
+   Sections that already carry titleFa/descFa (tech) are handled in render().
+===================================================== */
+const SITE_LANG = document.documentElement.lang === "fa" ? "fa" : "en";
+
+const CONFIG_FA = {
+  nav: [
+    ["خانه", "#home"], 
+    ["محصولات", "#products"], 
+    ["فناوری", "#technology"], 
+    ["نقشه راه", "#roadmap"], 
+    ["تیم", "#team"], 
+    ["وایت‌پیپر", "whitepaper.html"], 
+    ["نسخه دمو", "#mvp"], 
+    ["درباره ما", "#about"], 
+    ["پیچ‌دک", "#pitchdeck"]
+  ],
+
+  roadmap: [
+    { time: "فاز ۱ - ۳ ماه", title: "پیدایش و معماری", text: "راه‌اندازی اولیه اکوسیستم، طراحی مفهومی و توسعه زیرساخت اصلی." },
+    { time: "فاز ۲ - ۶ ماه", title: "راه‌اندازی تست‌نت", text: "انتشار نسخه بتای ZeroVault، استقرار قراردادهای هوشمند و ممیزی‌های امنیتی اولیه." },
+    { time: "فاز ۳ - ۴ ماه", title: "توسعه جهانی", text: "ورود به بازار جهانی، یکپارچه‌سازی دارایی‌های دنیای واقعی و گسترش ناوگان پهپادها." },
+    { time: "فاز ۴ - ۵ ماه", title: "کارت POS مستقیم و NFTهای BNPL", text: "عرضه کارت بانکی مستقیم کیف‌پول به POS، بلیت هواپیمای NFT با اقساط پلکانی و آرکید پهپاد دوبعدی." },
+    { time: "فاز ۵ - مستمر", title: "خودگردانی کامل", text: "تمرکززدایی کامل، فعال‌سازی حاکمیت DAO و عملیات خودگردان." }
+  ],
+
+  products: [
+    { label: "لجستیک هوایی", title: "پهپادهای توکنیزه", text: "مشارکت ساختاریافته و قانونی در اقتصاد ناوگان پهپادها را، با رعایت شرایط مربوطه، کاوش کنید." },
+    { label: "دارایی‌های حمل‌ونقل", title: "خودروهای توکنیزه", text: "با مدل‌های توکنیزه‌سازی آشنا شوید که می‌توانند حقوق یا منافع قراردادی در نهادهای اختصاصی خودرو را نمایندگی کنند." },
+    { label: "امنیت خزانه", title: "ZeroVault", text: "امنیت ماژولار خزانه، دسترسی مبتنی بر نقش، قفل‌های زمانی، توقف اضطراری و اجرای کنترل‌شده را کاوش کنید." },
+    { label: "تحویل تأییدشده", title: "اسکرو و تحویل", text: "گردش‌کارهای امانی را کاوش کنید که برای آزادسازی وجه بر اساس شرایط تعریف‌شده و شواهد احرازشده طراحی شده‌اند." },
+    { label: "هوانوردی Web3", title: "بلیت پرواز NFT", text: "بلیت هواپیما را به‌صورت NFT روی زنجیره رزرو کنید. با نگهداری NFTهای پلکانی واجد شرایط، از تخفیف توکن بومی و پرداخت اقساطی بهره‌مند شوید." },
+    { label: "تسویه آنی POS", title: "کارت مستقیم کیف‌پول", text: "ارزش لحظه‌ای فیات توکن‌هایتان را در پایانه‌های POS فیزیکی و با کارت بانکی متصل مستقیم به کیف‌پول Web3 خود خرج کنید." },
+    { label: "NFTهای کاربردی و BNPL", title: "بازار NFT", text: "دارایی‌های اکوسیستم و NFTهای اعتباری انحصاری را معامله کنید؛ NFTهایی که به دارندگان کیف‌پول امکان خرید اقساطی «همین حالا بخر، بعداً بپرداز» می‌دهند." },
+    { label: "آرکید بازی-برای-کسب", title: "آرکید پهپاد دوبعدی", text: "پهپادهای رزمی را در یک بازی هوایی کلاسیک دوبعدی هدایت کنید. امتیاز بگیرید تا کوپن‌های تخفیف فروشگاه و NFTهای پاداش انحصاری را باز کنید." }
+  ],
+
+  metrics: [
+    { label: "دارایی‌های دنیای واقعی", value: "در حال توسعه" },
+    { label: "محصولات اکوسیستم", value: "قابلیت‌های پلتفرم" },
+    { label: "دسترسی جهانی", value: "دامنه اکوسیستم" },
+    { label: "جامعه", value: "چشم‌انداز را کاوش کنید" }
+  ],
+
+  layers: [
+    { t: "لایه کاربرد", s: "محصولات و خدمات", x: "رابط‌هایی برای کشف، مشارکت و پیگیری." },
+    { t: "لایه دارایی", s: "خودروها و پهپادها", x: "دارایی‌های دنیای واقعی و نهادهایی که برای نگهداری آن‌ها طراحی شده‌اند." },
+    { t: "لایه بلاکچین", s: "توکنیزه‌سازی و شفافیت", x: "بازنمایی دیجیتال و سوابق شفاف روی زنجیره." },
+    { t: "لایه زیرساخت", s: "تسویه و ذخیره‌سازی", x: "بسترهای تسویه، نگهداری و ذخیره‌سازی داده." }
+  ],
+
+  features: [
+    { t: "ZeroVault", s: "امنیت خزانه و کنترل‌های اجرا" },
+    { t: "توکنیزه‌سازی", s: "بازنمایی دیجیتال دارایی‌های واجد شرایط" },
+    { t: "توزیع سود", s: "گردش‌کارهای توزیع تعریف‌شده و شفاف" },
+    { t: "بازار", s: "کشف و مشارکت" }
+  ],
+
+  steps: [
+    { t: "کشف دارایی", s: "یک دارایی یا محصول موجود در اکوسیستم را کاوش کنید." },
+    { t: "بررسی ساختار", s: "حقوق قانونی، شرایط قراردادی، صلاحیت و ریسک‌های مربوطه را بشناسید." },
+    { t: "مشارکت", s: "فرایند پشتیبانی‌شده برای محصول موردنظر را دنبال کنید." },
+    { t: "پیگیری فعالیت", s: "تراکنش‌ها، اطلاعات عملیاتی و توزیع‌های موجود را، در صورت کاربرد، مرور کنید." }
+  ],
+
+  footer: [
+    ["محصولات", [["پهپادهای توکنیزه", "#products"], ["خودروهای توکنیزه", "#products"], ["ZeroVault", "#technology"], ["اسکرو و تحویل", "#products"]]],
+    ["شرکت", [["درباره ما", "#about"], ["فرصت‌های شغلی", "#"], ["وبلاگ", "#"], ["تماس با ما", "#"]]],
+    ["منابع", [["مستندات", "#"], ["فناوری", "#technology"], ["اکوسیستم", "#ecosystem"], ["پرسش‌های متداول", "#"]]],
+    ["حقوقی", [["شرایط استفاده", "#"], ["حریم خصوصی", "#"], ["افشای ریسک", "#"]]]
+  ],
+
+  // team: same order as CONFIG.team — photo, link and order are kept; only text is replaced.
+  // (Please double-check the spelling of the names.)
+  team: [
+    { name: "علی نصیرلو", role: "بنیان‌گذار و امنیت قراردادهای هوشمند", text: "توسعه قرارداد هوشمند و ممیزی امنیتی، با تمرکز بر شناسایی آسیب‌پذیری، بهینه‌سازی پروتکل و راهکارهای امن روی زنجیره." },
+    { name: "محمد حسین غیاثوند", role: "بنیان‌گذار، توسعه‌دهنده قرارداد هوشمند و وب", text: "توسعه و پیاده‌سازی قرارداد هوشمند، طراحی سازوکارهای روی زنجیره و ساخت راهکارهای غیرمتمرکز روی شبکه‌های سازگار با EVM." },
+    { name: "پارسا ابوالحسنی", role: "بنیان‌گذار و مشاور فنی", text: "مشاوره فنی و معماری راهکار برای سامانه‌های بلاکچینی، انتزاع حساب (ERC-4337) و یکپارچه‌سازی زیرساخت Web3." },
+    { name: "مرضیه علیزاده", role: "مدیر پروژه", text: "مدیریت اجرای چابک، تحویل نقشه راه محصول و هم‌راستاسازی تیم‌های اکوسیستم." },
+    { name: "میلاد کلهر", role: "مهندس ارشد فول‌استک", text: "توسعه میکروسرویس‌های بک‌اند مقاوم، زیرساخت‌های BitBank شتاب و APIهای ناوگان." },
+    { name: "نیکا وحیدی", role: "استراتژیست محتوای خلاق", text: "تبدیل معماری پیچیده بلاکچین و مفاهیم RWA به روایت‌های بصری و نوشتاری جذاب برای پذیرش خرد و شرکای نهادی." }
+  ]
+};
+
+/* small SITE_UI strings used inside render() */
+const SITE_UI = SITE_LANG === "fa" ? {
+  learn: "مشاهده محصول",
+  movement: "فراتر از دارایی.<br>یک جنبش.",
+  vis: t => `تصویر ${t}`,
+  social: n => `${n} (تنظیم نشده)`,
+  socialOff: n => `نشانی ${n} را در CONFIG.social اضافه کنید`,
+  teamSocial: n => `پیوند شبکه اجتماعی ${n}`,
+  year: y => y.toLocaleString("fa-IR", { useGrouping: false })
+} : {
+  learn: "Learn More",
+  movement: "More than assets.<br>A movement.",
+  vis: t => `${t} visual`,
+  social: n => `${n} (not configured)`,
+  socialOff: n => `Add the ${n} URL in CONFIG.social`,
+  teamSocial: n => `${n} Social Link`,
+  year: y => String(y)
+};
+
+/* merge FA text over CONFIG; array items are merged by index so icons/images/hrefs survive */
+if (SITE_LANG === "fa") {
+  const mergeList = (base, fa) => fa.map((f, i) => Object.assign({}, base[i], f));
+  const FA_PAGE_SUFFIX = "-fa";   // EDIT if your Persian pages are named differently (e.g. "_fa")
+  const faPage = h => /\.html$/.test(h) ? h.replace(/\.html$/, FA_PAGE_SUFFIX + ".html") : h;
+  CONFIG.nav = CONFIG_FA.nav.map(([t, h]) => [t, faPage(h)]);
+  CONFIG.footer = CONFIG_FA.footer;
+  ["roadmap", "products", "metrics", "layers", "features", "steps", "team"].forEach(k => {
+    CONFIG[k] = mergeList(CONFIG[k], CONFIG_FA[k]);
+  });
+  CONFIG.products.forEach(p => { p.href = faPage(p.href); });
+}
+
 /* ---------- ICONS (24×24 line paths) ---------- */
 const ICON = {
   arrow: "M5 12h14M13 6l6 6-6 6", exec: "M4 12h12M12 6l6 6-6 6M20 5v14",
@@ -306,17 +425,29 @@ const ICON = {
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const svg = (n, c = "i") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICON[n]}"/></svg>`;
+const svg = (n, c = "i") => `<svg class="${c}" data-ic="${n}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICON[n]}"/></svg>`;
 
 /* ---------- RENDER: builds sections from CONFIG ---------- */
 function render() {
   const C = CONFIG;
   $("#links").innerHTML = C.nav.map(([t, h]) => `<li><a class="l" href="${h}">${t}</a></li>`).join("");
+ // Render 8 product cards with glowing orange Learn More CTA button
   $("#cards").innerHTML = C.products.map((p, k) =>
-    `<a class="card rv" style="--k:${k}" href="${p.href}"><div class="card__vis" data-asset="${p.asset}" data-alt="${p.title} visual">${svg(p.icon)}</div><div class="card__body"><small>${p.label}</small><h3>${p.title}</h3><p>${p.text}</p><span class="card__go">Learn more ${svg("arrow")}</span></div></a>`).join("");
+    `<a class="card rv" style="--k:${k}" href="${p.href}">
+      <div class="card__vis" data-asset="${p.asset}" data-alt="${SITE_UI.vis(p.title)}">${svg(p.icon)}</div>
+      <div class="card__body">
+        <small>${p.label}</small>
+        <h3>${p.title}</h3>
+        <p>${p.text}</p>
+        <span class="card__go">
+          <span>${SITE_UI.learn}</span>
+          ${svg("arrow")}
+        </span>
+      </div>
+    </a>`).join("");
   $("#metrics").innerHTML = C.metrics.map((m, k) =>
     `<div class="m rv" style="--k:${k}">${svg(m.icon)}<div><b>${m.label}</b><span>${m.value}</span></div></div>`).join("") +
-    `<a class="m__more rv" style="--k:4" href="#ecosystem"><span>More than assets.<br>A movement.</span>${svg("arrow")}</a>`;
+    `<a class="m__more rv" style="--k:4" href="#ecosystem"><span>${SITE_UI.movement}</span>${svg("arrow")}</a>`;
   $("#feat").innerHTML = C.features.map(f =>
     `<li><a href="#technology"><span class="ic">${svg(f.icon)}</span><span><b>${f.t}</b><small>${f.s}</small></span>${svg("arrow")}</a></li>`).join("");
   const isFa = document.documentElement.lang === "fa";
@@ -333,8 +464,8 @@ function render() {
     `<div><h3>${t}</h3><ul>${l.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join("")}</ul></div>`).join("");
   $("#soc").innerHTML = C.social.map(([n, a, u]) => u
     ? `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${a}</a>`
-    : `<span class="off" role="img" aria-label="${n} (not configured)" title="Add the ${n} URL in CONFIG.social">${a}</span>`).join("");
-  $("#yr").textContent = new Date().getFullYear();
+    : `<span class="off" role="img" aria-label="${SITE_UI.social(n)}" title="${SITE_UI.socialOff(n)}">${a}</span>`).join("");
+  $("#yr").textContent = SITE_UI.year(new Date().getFullYear());
   const rmC = $("#rm-container");
   if (rmC) {
     rmC.innerHTML = C.roadmap.map((r, k) => `
@@ -364,7 +495,7 @@ function render() {
           <span>${t.role}</span>
           <p>${t.text}</p>
         </div>
-        <a href="${t.social}" class="team__social" aria-label="${t.name} Social Link">${svg("link")}</a>
+        <a href="${t.social}" class="team__social" aria-label="${SITE_UI.teamSocial(t.name)}">${svg("link")}</a>
       </div>
     `).join("");
   }
@@ -409,14 +540,29 @@ function skyline() {
 
 /* ---------- IMAGES: loads AERVNYX_ASSETS into every [data-asset] box ---------- */
 function loadAssets() {
+  const mobileMQ = window.matchMedia("(max-width: 768px)");
   $$("[data-asset]").forEach(box => {
-    const src = AERVNYX_ASSETS[box.dataset.asset]; if (!src) return;
+    const key = box.dataset.asset;
+    const desktopSrc = AERVNYX_ASSETS[key];
+    if (!desktopSrc) return;
+
     const im = document.createElement("img"), eager = box.hasAttribute("data-eager");
     im.alt = box.dataset.alt || ""; im.decoding = "async"; im.loading = eager ? "eager" : "lazy";
-    if (eager) im.fetchPriority = "high"; // hero image is never lazy-loaded
-    im.onload = () => box.closest(".hero")?.classList.add("has-img"); // hides the SVG fallback scene
-    im.onerror = () => im.remove();                            // missing file → fallback stays
-    im.src = src; box.appendChild(im);
+    if (eager) im.fetchPriority = "high";
+    im.onload = () => box.closest(".hero")?.classList.add("has-img");
+    im.onerror = () => im.remove();
+
+    if (key === "heroBackground" && AERVNYX_ASSETS.heroBackgroundMobile) {
+      const syncHeroImg = () => {
+        im.src = mobileMQ.matches ? AERVNYX_ASSETS.heroBackgroundMobile : desktopSrc;
+      };
+      syncHeroImg();
+      mobileMQ.addEventListener("change", syncHeroImg);
+    } else {
+      im.src = desktopSrc;
+    }
+
+    box.appendChild(im);
   });
 }
 
@@ -535,18 +681,11 @@ function roadmapScroll() {
   }, { passive: true });
 }
 
-/* ---------- HEADER ACTIONS: LANGUAGE SWITCHER (wallet is handled by js/wallet.js) ---------- */
-function headerActions() {
-  const langBtn = $("[data-lang]");
-
-  if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      const codes = $$(".lang-code", langBtn);
-      codes.forEach(c => c.classList.toggle("active"));
-      toast("Persian (FA) language pack is currently under preparation.");
-    });
-  }
-}
+/* ---------- HEADER ACTIONS ----------
+   The EN/FA button is a plain link between index.html and index-fa.html
+   (see the inline script in each page's <head>), so no JS toggle is needed here.
+   The wallet button is handled by js/wallet.js. */
+function headerActions() {}
 
 
 /* ---------- HOLO CARD DISINTEGRATION INTO 3D TOKENS & FLYING DRONES ---------- */
@@ -1036,3 +1175,111 @@ function cardTokenDisintegrate() {
   skyline(); loadAssets(); nav(); reveals(); cardParallax(); drone(); roadmapScroll(); headerActions(); cardTokenDisintegrate();
 })();
 
+// --- MVP DEMO CANVAS ANIMATION (CRESCENT SWEEP GRAPH) ---
+  function initMvpAnimation() {
+    const canvas = document.getElementById("mvp-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: true });
+    let w, h, isRtl;
+    
+    function resize() {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      isRtl = document.documentElement.dir === "rtl";
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // تولید شبکه نودها با توزیع حلالی (Crescent) گسترده
+    const nodes = Array.from({ length: 65 }, (_, i) => {
+      // شعاع پرتاب به سمت چپ/راست متناسب با عرض صفحه
+      let r = i === 0 ? 0 : 35 + Math.random() * (w * 0.7); 
+      let angleSpread = (Math.random() - 0.5) * 2.6; // زاویه پخش‌شدگی هلالی
+      
+      return {
+        r: r,
+        angleOffset: angleSpread,
+        phaseX: Math.random() * Math.PI * 2,
+        phaseY: Math.random() * Math.PI * 2,
+        speedX: 0.01 + Math.random() * 0.015,
+        speedY: 0.01 + Math.random() * 0.015,
+        size: i === 0 ? 10 : (1 + Math.random() * 2.2)
+      };
+    });
+
+    let time = 0;
+
+    function animate() {
+      time += 0.016;
+      ctx.clearRect(0, 0, w, h);
+      
+      // نود مرکزی (نقطه شروع پرتاب) دقیقا پشت دکمه قرار می‌گیرد
+      const cx = isRtl ? w * 0.22 : w * 0.78; 
+      const cy = h * 0.5;
+      
+      // جهت پرتاب نودها: در حالت فارسی به سمت راست و در انگلیسی به سمت چپ
+      const angleBase = isRtl ? 0 : Math.PI; 
+
+      // محاسبه موقعیت لحظه‌ای نودها با نوسان نرم
+      nodes.forEach(n => {
+        n.phaseX += n.speedX;
+        n.phaseY += n.speedY;
+        
+        const currentAngle = angleBase + n.angleOffset + Math.sin(time * 0.6 + n.phaseX) * 0.08;
+        // فشردگی Y برای ایجاد حالت بیضی و حلال کشیده
+        const currentR = n.r + Math.cos(time * 0.5 + n.phaseY) * 15;
+
+        n.drawX = cx + Math.cos(currentAngle) * currentR;
+        n.drawY = cy + Math.sin(currentAngle) * currentR * 0.65; 
+      });
+
+      // رسم خطوط اتصال (Edges) 
+      ctx.lineWidth = 1.1;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].drawX - nodes[j].drawX;
+          const dy = nodes[i].drawY - nodes[j].drawY;
+          const dist = Math.hypot(dx, dy);
+          
+          if (dist < 90) {
+            const alpha = Math.pow(1 - (dist / 90), 2); // محو شدن نرم در فواصل دور
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].drawX, nodes[i].drawY);
+            ctx.lineTo(nodes[j].drawX, nodes[j].drawY);
+            ctx.strokeStyle = `rgba(236, 88, 0, ${alpha * 0.45})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // رسم خود نودها (Vertices)
+      nodes.forEach((n, i) => {
+        ctx.beginPath();
+        ctx.arc(n.drawX, n.drawY, n.size, 0, Math.PI * 2);
+        if (i === 0) {
+          // هسته مرکزی تپنده
+          const pulse = 1 + Math.sin(time * 3) * 0.15;
+          ctx.shadowBlur = 24 * pulse;
+          ctx.shadowColor = "#EC5800";
+          ctx.fillStyle = "#FF7A24";
+        } else {
+          // نودهای فرعی
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = "#EC5800";
+          ctx.fillStyle = "#EC5800";
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0; 
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+  
+  // فراخوانی تابع بعد از لود شدن کامل دام
+  document.addEventListener("DOMContentLoaded", initMvpAnimation);
